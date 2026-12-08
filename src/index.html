@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekun Health Systems</title>
+<meta name="claude:search" content="Marketing website for Rekun Health Systems, a maker of specialty EHRs, referral intake and HR software for independent practices. Visitors read about each product and the hosting model, then fill in a multi-section practice onboarding questionnaire used to set up the practice's own tenant. Warm editorial look with pastel panels and white record cards, like a clinic software brochure.">
+<style>
+/* VOICE calm, plain, trustworthy clinic-software brochure
+   IDEA the patient-record card: white cards with a navy header bar on pastel panels
+   PICTURE stacked record cards (onboarding, wound history, review queue) on mint/peach/sky
+   COLOUR+TYPE brand Warm Editorial: cream, navy, rust callout; Georgia titles, Arial body
+   LAYOUT nav, hero, products, platform, trust, onboarding steps, form view, contact band */
+:root{color-scheme:light dark;--bg:light-dark(#FAF6EE,#0F1C26);--card:light-dark(#FFFEFA,#162733);--ink:light-dark(#192F40,#EEF2EE);--body:light-dark(#405B68,#B5C6CC);--navy:light-dark(#124F75,#8CC0E2);--navyfill:#124F75;--rust:light-dark(#7F3822,#E5A286);--mint:light-dark(#DBEEE5,#1D3A33);--sky:light-dark(#DCEAF4,#1A3246);--peach:light-dark(#F9DFC5,#3D2C1F);--rule:light-dark(#D5D9D2,#2B3D48);--shadow:light-dark(#BACCC7,#07121A);--bad:light-dark(#A3261B,#FF9A8C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--ink);line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em}a{color:var(--navy)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:6px;border:2px solid var(--navyfill);background:var(--navyfill);color:#fff;font:700 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.callout{font-family:Georgia,serif;font-style:italic;color:var(--rust);font-size:19px;border-left:3px solid var(--rust);padding-left:14px}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:400 28px Georgia,serif;color:var(--navy)}.logo span{font:700 10px Arial;letter-spacing:.2em;color:var(--body);margin-top:3px}
+.nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}.nav a:hover{color:var(--navy);text-decoration:underline}
+.nav .btn{padding:0 16px;min-height:42px;color:#fff}
+@media(max-width:760px){.nav{margin-left:0;width:100%}.nav a:not(.btn){font-size:14px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Rekun Health Systems home"><b>Rekun</b><span>HEALTH SYSTEMS</span></a>
+  <nav class="nav">
+    <a href="#products">Products</a><a href="#platform">Platform</a><a href="#trust">Security</a><a href="#getting-started">Getting started</a><a href="#contact">Contact</a>
+    <a class="btn" href="#onboarding">Start onboarding</a>
+  </nav>
+</div></header>
+
+<main id="home" class="view">
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:19px;max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.art{position:relative;min-height:440px}.art svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:var(--body);text-align:right;margin-top:6px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{min-height:360px}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="eyebrow">Specialty EHRs for independent practices</p>
+    <h1>Care looks different in every specialty</h1>
+    <p class="lead">Specialty EHRs, referral intake and HR tools for independent healthcare teams: wound care, psychiatry and therapy, hospice and primary care, built by people who run those clinics.</p>
+    <div class="acts"><a class="btn" href="#onboarding">Start practice onboarding</a><a class="btn alt" href="#contact">Book a demo</a></div>
+  </div>
+  <div>
+    <div class="art" aria-label="Illustration of record cards: practice onboarding steps, wound history and a staff review queue">
+      <svg viewBox="0 0 560 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs><g id="row"><rect width="216" height="30" rx="3" fill="var(--bg)"/></g></defs>
+        <rect x="0" y="20" width="330" height="400" rx="14" fill="var(--mint)"/>
+        <rect x="300" y="0" width="260" height="200" rx="14" fill="var(--peach)"/>
+        <rect x="300" y="226" width="260" height="214" rx="14" fill="var(--sky)"/>
+        <g transform="translate(40,64)">
+          <rect x="8" y="8" width="256" height="300" rx="6" fill="var(--shadow)"/>
+          <rect width="256" height="300" rx="6" fill="var(--card)"/>
+          <path d="M0 6a6 6 0 0 1 6-6h244a6 6 0 0 1 6 6v38H0z" fill="#124F75"/>
+          <text x="18" y="28" fill="#fff" font-family="Arial" font-weight="700" font-size="14">Practice onboarding</text>
+          <g font-family="Arial" font-size="13" fill="var(--ink)">
+            <use href="#row" x="20" y="64"/><text x="30" y="84">01</text><text x="62" y="84">Products and entity</text>
+            <use href="#row" x="20" y="106"/><text x="30" y="126">02</text><text x="62" y="126">Providers and NPIs</text>
+            <use href="#row" x="20" y="148"/><text x="30" y="168">03</text><text x="62" y="168">Payers and billing</text>
+            <use href="#row" x="20" y="190"/><text x="30" y="210">04</text><text x="62" y="210">Tenant and branding</text>
+          </g>
+          <rect x="20" y="246" width="120" height="32" rx="4" fill="#124F75"/><text x="36" y="267" fill="#fff" font-family="Arial" font-size="13" font-weight="700">Submit</text>
+        </g>
+        <g transform="translate(326,30)">
+          <rect x="6" y="6" width="210" height="130" rx="6" fill="var(--shadow)"/><rect width="210" height="130" rx="6" fill="var(--card)"/>
+          <path d="M0 6a6 6 0 0 1 6-6h198a6 6 0 0 1 6 6v28H0z" fill="#124F75"/>
+          <text x="14" y="22" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Wound history</text>
+          <g fill="var(--navy)" opacity=".85"><rect x="18" y="98" width="22" height="18"/><rect x="52" y="86" width="22" height="30"/><rect x="86" y="72" width="22" height="44"/><rect x="120" y="62" width="22" height="54"/></g>
+          <path d="M18 116H190" stroke="var(--rule)" stroke-width="2"/>
+          <text x="152" y="76" fill="var(--body)" font-family="Arial" font-size="11">Area</text>
+        </g>
+        <g transform="translate(326,256)">
+          <rect x="6" y="6" width="210" height="150" rx="6" fill="var(--shadow)"/><rect width="210" height="150" rx="6" fill="var(--card)"/>
+          <path d="M0 6a6 6 0 0 1 6-6h198a6 6 0 0 1 6 6v28H0z" fill="#124F75"/>
+          <text x="14" y="22" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Staff review queue</text>
+          <g font-family="Arial" font-size="12" fill="var(--ink)">
+            <circle cx="22" cy="58" r="6" fill="var(--rust)"/><text x="36" y="62">Fax referral · new</text>
+            <circle cx="22" cy="88" r="6" fill="var(--navy)"/><text x="36" y="92">Email referral · eligible</text>
+            <circle cx="22" cy="118" r="6" fill="var(--rule)"/><text x="36" y="122">Routed to wound care</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="cap">Illustrative workflow</p>
+  </div>
+</div></section>
+
+<style>
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:28px}
+.prod{border-top:1px solid var(--rule);padding:22px 0 26px}
+.prod .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ink);padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.prod ul{margin:10px 0 0;padding-left:18px}.prod li{margin:4px 0}
+@media(max-width:900px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.prods{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="products" style="background:var(--card)"><div class="wrap">
+  <p class="eyebrow">The Rekun suite</p>
+  <h2>Six products. Pick the ones your practice needs.</h2>
+  <p style="max-width:44em">Every product runs on its own, and they connect: a referral accepted in intake opens a chart in the right EHR, and a new hire in HR syncs to payroll.</p>
+  <div class="prods" id="prodGrid"></div>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{border-radius:14px;padding:28px}
+.panel .rec{background:var(--card);border-radius:6px;box-shadow:8px 8px 0 var(--shadow);overflow:hidden}
+.rec .hd{background:var(--navyfill);color:#fff;font-weight:700;padding:12px 18px;font-size:15px}
+.rec .rw{display:flex;gap:14px;padding:12px 18px;border-top:1px solid var(--rule);color:var(--ink);font-size:15px}
+.rec .rw b{color:var(--navy);flex:none;width:24px}
+.rec code{font-size:14px;color:var(--rust)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="platform"><div class="wrap split">
+  <div>
+    <p class="eyebrow">Your practice, your tenant</p>
+    <h2>A shared platform, with your records kept apart</h2>
+    <p>Each practice is set up as its own tenant on the Rekun platform: its own database, its own file storage and its own web address. Your administrators manage users and roles inside each app. Rekun staff reach your data only when you ask for support, and that access expires after 24 hours.</p>
+    <p>Practices anywhere in the U.S. are supported. Each location carries its own state, time zone, place of service and state Medicaid ID, so payer lists and documentation rules follow the state you work in.</p>
+    <p class="callout">One platform, one release process, a separate database for every practice.</p>
+  </div>
+  <div class="panel" style="background:var(--sky)">
+    <div class="rec">
+      <div class="hd">What your tenant gets</div>
+      <div class="rw"><b>01</b><span>A dedicated practice database and file container</span></div>
+      <div class="rw"><b>02</b><span>Your address, e.g. <code>yourpractice-wehr.rekunhealth.com</code></span></div>
+      <div class="rw"><b>03</b><span>Your name and logo on the apps and printed notes</span></div>
+      <div class="rw"><b>04</b><span>Your providers, payers, fee schedule and forms</span></div>
+      <div class="rw"><b>05</b><span>Changes tested on staging before they reach you</span></div>
+    </div>
+    <p class="cap" style="text-align:left;margin-top:16px">Illustrative workflow</p>
+  </div>
+</div></section>
+
+<style>
+.ints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:20px}
+.ints div{border-top:1px solid var(--rule);padding:14px 0}.ints b{color:var(--ink);display:block;font-family:Georgia,serif;font-weight:400;font-size:18px}.ints span{font-size:14px}
+@media(max-width:800px){.ints{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.trust div{background:var(--mint);border-radius:12px;padding:24px}
+@media(max-width:800px){.trust{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="trust" style="background:var(--card)"><div class="wrap">
+  <p class="eyebrow">Security and integrations</p>
+  <h2>How Rekun handles practice data</h2>
+  <div class="trust">
+    <div><h3>U.S.-only hosting</h3><p>Hosted in Microsoft Azure U.S. regions, including backups, in line with Texas SB 1188's requirement that health records stay in the United States.</p></div>
+    <div><h3>Access you control</h3><p>Your own administrator manages users and roles in each app. Sign-in supports passkeys and authenticator apps.</p></div>
+    <div><h3>A BAA with every practice</h3><p>Rekun signs a business associate agreement with each client practice and works with HIPAA-ready partners.</p></div>
+  </div>
+  <h3 style="margin-top:40px">Integrations for care and operations</h3>
+  <p style="font-size:14px">Availability depends on the product and practice setup.</p>
+  <div class="ints">
+    <div><b>Stedi</b><span>Claims, ERAs, eligibility, claim status</span></div>
+    <div><b>Office Ally</b><span>Claims and payer enrollment</span></div>
+    <div><b>DoseSpot</b><span>E-prescribing</span></div>
+    <div><b>Fax.Plus</b><span>Pharmacy and document fax</span></div>
+    <div><b>Doxy.me</b><span>Telehealth video visits</span></div>
+    <div><b>eKare inSight</b><span>Wound imaging and measurement</span></div>
+    <div><b>QuickBooks Online</b><span>Payroll and visit exports</span></div>
+    <div><b>Checkr</b><span>Background screening</span></div>
+  </div>
+</div></section>
+
+<style>
+.proof{background:var(--peach);border-radius:14px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.proof ul{margin:0;padding:0;list-style:none}.proof li{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:10px 0;color:var(--ink)}
+@media(max-width:800px){.proof{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap proof">
+  <div><p class="eyebrow">Proven in practice</p><h2>Built for, and running in, our own Houston clinics</h2><p>The team behind Rekun operates the practices the software was made for. Every product described here is live in daily use.</p></div>
+  <ul><li>Velox Medical Center: wound care and primary care</li><li>Velox Psychiatric: psychiatry and therapy</li><li>Velox Hospice Care: hospice</li></ul>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px;counter-reset:s}
+.steps div{border-top:3px solid var(--navy);padding-top:16px}
+.steps div::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--ink);font:400 20px Georgia,serif;margin-bottom:12px}
+.price{margin-top:40px;border:1px solid var(--rule);border-radius:12px;padding:24px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card)}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="getting-started"><div class="wrap">
+  <p class="eyebrow">Getting started</p>
+  <h2>From signed agreement to go-live in four steps</h2>
+  <div class="steps">
+    <div><h3>Onboarding questionnaire</h3><p>Tell us your products, entity, locations, providers, payers and current EHR in one form.</p></div>
+    <div><h3>Your tenant is built</h3><p>We create your database and address, then load your branding, NPIs, payers, fees and forms.</p></div>
+    <div><h3>Migrate and train</h3><p>Records are mapped from your current system; staff practice on demo patients.</p></div>
+    <div><h3>Go live</h3><p>Demo data is cleared and clearinghouse and e-prescribing enrollment are complete.</p></div>
+  </div>
+  <p style="font-size:14px;margin-top:18px">Timing depends on payer and e-prescribing enrollment, which each practice completes in its own name.</p>
+  <div class="price"><div><h3>Simple subscription pricing</h3><p style="margin:0">Priced per product, per practice, kept as low as we can. No long setup projects.</p></div><a class="btn" href="#onboarding">Start onboarding</a></div>
+</div></section>
+
+</main>
+
+<style>
+.fhead{max-width:1240px;margin:0 auto}
+.fgrid{max-width:1240px;margin:24px auto 0;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+.toc{position:sticky;top:90px;display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a:hover{background:var(--card)}.toc a i{font-style:normal;color:var(--body);font-size:12px}.toc a.done i{color:var(--navy);font-weight:700}
+.sec{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:clamp(18px,3vw,30px);margin-bottom:22px;scroll-margin-top:84px}
+.sec>h3{margin-bottom:4px}.sec>.hint{font-size:14px;margin-bottom:16px}
+.sec .badge{display:inline-block;font:700 12px Arial;background:var(--mint);color:var(--ink);padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
+.f>label,.f>.lbl{font-weight:700;color:var(--ink);font-size:14px}.f .req{color:var(--rust)}
+.f small{font-size:13px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{font:16px Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:44px;background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--navy);background:var(--sky)}
+.opts input{width:18px;height:18px;accent-color:#124F75}
+.f.bad input,.f.bad select,.f.bad textarea,.f.bad .opts label{border-color:var(--bad)}.f .err{color:var(--bad);font-size:13px;display:none}.f.bad .err{display:block}
+.rep{border:1px dashed var(--rule);border-radius:10px;padding:16px;margin-bottom:14px}
+.rep .rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--ink);font-weight:700}
+.link{background:none;border:0;color:var(--navy);font:700 14px Arial;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline}
+.hosts{font-size:14px;color:var(--rust);margin-top:4px;line-height:1.8}
+.submit{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.msg{font-size:15px}
+.done-card{background:var(--mint);border-radius:12px;padding:28px}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;flex-wrap:wrap}.toc a i{display:none}}
+@media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="onboarding" class="view band" hidden>
+  <div class="fhead">
+    <p class="eyebrow">Practice onboarding questionnaire</p>
+    <h1>Set up your practice on Rekun</h1>
+    <p style="max-width:46em">Your answers give us what we need to build your tenant: database, web address, branding, providers, payers and the settings for each product you choose. Sections for each product appear once you select it. Your answers are kept as a draft in this browser while you work.</p>
+    <p class="callout" style="max-width:40em">Do not enter patient information. This form is about your practice only.</p>
+  </div>
+  <div class="fgrid">
+    <nav class="toc" id="toc" aria-label="Form sections"></nav>
+    <form id="form" novalidate>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="hp">Leave this empty</label><input id="hp" type="text" tabindex="-1" autocomplete="off"></div>
+      <div id="secs"></div>
+      <div class="sec submit"><button class="btn" type="submit" id="sendBtn">Submit questionnaire</button><button class="link" type="button" id="clearBtn">Clear draft</button><span class="msg" id="msg" role="status"></span></div>
+    </form>
+  </div>
+</section>
+
+<section id="thanks" class="view band" hidden><div class="wrap" style="max-width:760px">
+  <div class="done-card">
+    <h2>Thank you. We have your questionnaire.</h2>
+    <p id="thanksText"></p>
+    <p>Reference: <b id="refOut" style="color:var(--ink)"></b></p>
+    <div class="submit"><button class="btn" type="button" id="copyBtn">Copy my answers</button><a class="btn alt" href="#onboarding">Review answers</a></div>
+    <p class="msg" id="copyMsg" role="status" style="margin-top:12px"></p>
+  </div>
+</div></section>
+
+<style>
+.subs{display:grid;gap:18px;margin-top:20px}
+.sub{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px}
+.sub dl{display:grid;grid-template-columns:12em minmax(0,1fr);gap:6px 16px;margin:12px 0}.sub dt{font-weight:700;color:var(--ink);font-size:14px}.sub dd{margin:0;font-size:14px;overflow-wrap:anywhere}
+.sub pre{background:var(--bg);border-radius:8px;padding:12px;font-size:12px;max-height:280px}
+@media(max-width:600px){.sub dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="submissions" class="view band" hidden><div class="wrap">
+  <p class="eyebrow">Rekun staff</p>
+  <h1>Onboarding submissions</h1>
+  <p>Each card is a tenant build sheet: practice record, state and time zone, products with their hostnames, and contacts. Copy the JSON for the new-practice script.</p>
+  <div class="subs" id="subList"><p>Loading…</p></div>
+</div></section>
+
+<style>
+.foot{background:var(--navyfill);color:#DCE8F0}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+.foot h2{color:#fff}.foot a{color:#fff}
+.foot .cardw{background:#FFFEFA;color:#192F40;border-radius:10px;padding:26px;box-shadow:8px 8px 0 #0B3552}
+.foot .cardw p{margin:0 0 4px}.foot .cardw a{color:#124F75}
+.foot .cardw .logo b{color:#124F75}.foot .cardw .logo span{color:#405B68}
+.foot .legal{grid-column:1/-1;border-top:1px solid #2E6B92;padding-top:16px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot" id="contact"><div class="wrap">
+  <div>
+    <h2>See Rekun in action</h2>
+    <p>Walk through your charting, intake or billing workflow with our team. Call, email or start the onboarding questionnaire and we will reach out.</p>
+    <a class="btn" style="background:#fff;color:#124F75;border-color:#fff" href="#onboarding">Start onboarding</a>
+  </div>
+  <div class="cardw">
+    <div class="logo" style="margin-bottom:14px"><b>Rekun</b><span>HEALTH SYSTEMS</span></div>
+    <p><b>Rekun Health Systems</b></p>
+    <p>9722 Gaston Rd Suite #150-101<br>Katy, TX 77494</p>
+    <p style="margin-top:10px">Tel <a href="tel:+12817256182">+1 (281) 725-6182</a></p>
+    <p>Fax +1 (281) 399-5972</p>
+    <p>Email <a href="mailto:info@rekunhealth.com">info@rekunhealth.com</a></p>
+    <p>www.rekunhealth.com</p>
+  </div>
+  <div class="legal"><span>© 2026 Rekun Health Systems. Product availability depends on practice setup.</span><a href="#submissions">Staff: submissions</a></div>
+</div></footer>
+
+<script>
+{
+// Hosted on rekunhealth.com (Azure Static Web Apps): submissions go to the site's own API. Inside Claude: the artifact database.
+const HOSTED = /(^|\.)rekunhealth\.com$|\.azurestaticapps\.net$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const ENDPOINT = HOSTED ? '/api/onboarding' : '';
+const STARTED = Date.now();
+const DRAFT = 'rekun-onboard-draft-v1';
+const PRODUCTS = [
+  {c:'wehr',n:'Wound Care EHR',d:'Track photos, measurements and healing across visits.',col:'var(--mint)',b:['Charting by wound with S/O/A/P headings','eKare inSight imaging and measurements','Debridement, skin substitute and NPWT documentation']},
+  {c:'pehr',n:'Psychiatry & Therapy EHR',d:'Document medication visits, therapy and mental status exams.',col:'var(--sky)',b:['Medication management and therapy notes','Mental status exam and standard screenings','Telehealth visits through Doxy.me']},
+  {c:'hehr',n:'Hospice EHR',d:'E-prescribe from the patient chart and fax pharmacies when needed.',col:'var(--peach)',b:['DoseSpot e-prescribing from the chart','Pharmacy fax through Fax.Plus','Controlled substances are never faxed']},
+  {c:'mehr',n:'Primary Care EHR',d:'Connect SOAP notes, provider roles, claims and remittances.',col:'var(--mint)',b:['SOAP note templates','Rendering, billing and supervising provider roles','Claims and ERAs through your clearinghouse']},
+  {c:'intake',n:'Referral Intake',d:'Review email and fax referrals, check eligibility and route to care.',col:'var(--sky)',b:['Email and fax referrals in one staff queue','Eligibility checked before scheduling','One-click routing to the right EHR']},
+  {c:'hris',n:'HR & Compliance',d:'Collect signed documents, track onboarding and sync new hires to payroll.',col:'var(--peach)',b:['Paperless, e-signed new hire packets','Checklists by credential and service line','QuickBooks Online payroll and Checkr screening']}
+];
+const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+const TZ = ['America/New_York (Eastern)','America/Chicago (Central)','America/Denver (Mountain)','America/Phoenix (Arizona)','America/Los_Angeles (Pacific)','America/Anchorage (Alaska)','Pacific/Honolulu (Hawaii)','America/Puerto_Rico (Atlantic)'];
+const POS = ['11 Office','12 Home','13 Assisted living','31 Skilled nursing facility','32 Nursing facility','34 Hospice','22 Hospital outpatient','10 Telehealth in patient home','02 Telehealth other'];
+const YN = ['Yes','No','Not sure'];
+const t=(k,l,o={})=>({k,l,t:'text',...o});
+const SECTIONS = [
+ {id:'start',t:'Products and timeline',h:'Choose the products to set up. Product-specific sections appear below.',f:[
+  {k:'products',l:'Products for your practice',t:'checks',o:PRODUCTS.map(p=>p.n),r:1,full:1},
+  t('golive','Target go-live date',{t:'date'}), t('staff','Expected number of staff users',{t:'number'})]},
+ {id:'practice',t:'Practice and legal entity',f:[
+  t('legal','Legal business name',{r:1}), t('dba','DBA (doing business as)'),
+  {k:'entity',l:'Entity type',t:'select',o:['LLC','PLLC','Professional association','Corporation','Nonprofit','Sole proprietor']},
+  t('ein','EIN',{r:1,h:'9 digits, e.g. 12-3456789',pat:'^\\d{2}-?\\d{7}$'}), t('npi','Group (type 2) NPI',{r:1,h:'10 digits',pat:'^\\d{10}$'}), t('taxonomy','Primary taxonomy code'),
+  t('ptan','Medicare PTAN (if enrolled)'), t('specialty','Primary specialty'),
+  {k:'state',l:'Home state',t:'select',o:STATES,r:1}, {k:'tz',l:'Home time zone',t:'select',o:TZ,r:1},
+  t('addr','Street address',{r:1,full:1}), t('city','City',{r:1}), t('zip','ZIP code',{r:1}),
+  t('phone','Main phone',{t:'tel',r:1}), t('fax','Main fax',{t:'tel'}), t('web','Website',{full:1})]},
+ {id:'locations',t:'Service locations',h:'Add every place you see patients. Each location keeps its own state, time zone and Medicaid ID.',f:[
+  {k:'locations',t:'repeat',l:'Location',min:1,f:[t('name','Location name',{r:1}),t('addr','Full address',{r:1}),{k:'state',l:'State',t:'select',o:STATES,r:1},{k:'tz',l:'Time zone',t:'select',o:TZ,r:1},{k:'pos',l:'Place of service',t:'select',o:POS},t('mcd','State Medicaid provider ID',{h:'e.g. Texas TPI'})]}]},
+ {id:'contacts',t:'Key contacts',h:'Your practice administrator manages users and roles in each app.',f:[
+  t('pc_name','Primary contact name',{r:1}), t('pc_title','Title'), t('pc_email','Email',{t:'email',r:1}), t('pc_phone','Phone',{t:'tel',r:1}),
+  t('ad_name','Practice administrator (app admin)',{r:1}), t('ad_email','Administrator email',{t:'email',r:1}),
+  t('po_name','Privacy officer'), t('po_email','Privacy officer email',{t:'email'}),
+  t('baa_name','BAA signer name',{r:1}), t('baa_title','BAA signer title',{r:1}), t('baa_email','BAA signer email',{t:'email',r:1}),
+  t('bl_name','Billing contact'), t('bl_email','Billing contact email',{t:'email'})]},
+ {id:'providers',t:'Providers',h:'List each clinician who documents, bills or supervises.',f:[
+  {k:'providers',t:'repeat',l:'Provider',min:1,f:[t('name','Full name',{r:1}),{k:'cred',l:'Credential',t:'select',o:['MD','DO','NP','PA','RN','LVN/LPN','Psychologist','LCSW','LPC','LMFT','Other'],r:1},t('npi','Individual NPI',{r:1,pat:'^\\d{10}$'}),t('lic','License number and state'),{k:'role',l:'Roles',t:'checks',o:['Rendering','Billing','Supervising','Ordering/referring'],full:1},t('dea','DEA number',{h:'Needed to e-prescribe controlled substances'}),{k:'epcs',l:'Will e-prescribe controlled substances?',t:'radio',o:YN}]}]},
+ {id:'compliance',t:'Compliance and access',f:[
+  {k:'mips',l:'Do any clinicians report to Medicare MIPS?',t:'radio',o:YN,full:1,h:'MIPS participants may need an ONC-certified EHR. Rekun EHRs are not ONC-certified today, so tell us and we will talk it through.'},
+  {k:'part2',l:'Do you treat substance use disorders (42 CFR Part 2)?',t:'radio',o:YN,full:1},
+  {k:'m365',l:'Does your practice use Microsoft 365?',t:'radio',o:YN},
+  {k:'roles',l:'Staff roles and how many of each',t:'textarea',full:1,ph:'e.g. 3 providers, 2 nurses, 2 front desk, 1 biller'}]},
+ {id:'billing',t:'Billing and payers',f:[
+  {k:'model',l:'Who does your billing?',t:'radio',o:['In-house','Billing company','Both']}, t('billco','Billing company name'),
+  t('curch','Current clearinghouse'), {k:'prefch',l:'Preferred clearinghouse',t:'radio',o:['Stedi','Office Ally','No preference']},
+  {k:'ptypes',l:'Payer types you bill',t:'checks',full:1,o:['Medicare','Medicare Advantage','Medicaid','Medicaid managed care','Commercial','VA / TRICARE','Self-pay']},
+  {k:'payers',l:'Main payers (name and payer ID if known)',t:'textarea',full:1},
+  {k:'era',l:'ERA/EFT set up with your main payers?',t:'radio',o:['Yes','Some','No']},
+  {k:'fees',l:'Fee schedule',t:'radio',o:['We have one to load','Use Medicare rates','Not yet']},
+  t('claims','Claims per month (approx.)',{t:'number'})]},
+ {id:'migration',t:'Current system and data',f:[
+  t('ehr','Current EHR or system',{r:1}), {k:'export',l:'Export available',t:'select',o:['CSV / Excel','C-CDA','PDF only','Database backup','Not sure']},
+  t('pts','Active patients (approx.)',{t:'number'}), {k:'hist',l:'History to bring over',t:'select',o:['None, start fresh','1 year','2 to 3 years','5 years or more','All of it']},
+  {k:'docs',l:'Scanned documents or images to move?',t:'radio',o:YN}]},
+ {id:'tenant',t:'Your tenant and branding',h:'Your short name becomes your web address for each product.',f:[
+  t('slug','Practice short name',{r:1,h:'Lowercase letters, numbers and hyphens, 3 to 24 characters',pat:'^[a-z0-9][a-z0-9-]{1,22}[a-z0-9]$'}),
+  t('display','Name shown in the apps and on printed notes',{r:1}),
+  {k:'color',l:'Brand colour',t:'color'}, {k:'logo',l:'Logo',t:'radio',o:['We will email it','Use our name only']},
+  {k:'hosts',t:'hosts',full:1}]},
+ {id:'integrations',t:'Integrations',f:[
+  {k:'ints',l:'Services you want connected',t:'checks',full:1,o:['DoseSpot e-prescribing','Fax.Plus fax','Doxy.me telehealth','eKare inSight','QuickBooks Online','Checkr','Microsoft 365 referral mailbox']},
+  {k:'accts',l:'Accounts you already have with any of these',t:'textarea',full:1}]},
+ {id:'wound',p:'wehr',t:'Wound care details',f:[
+  {k:'w_set',l:'Care settings',t:'checks',full:1,o:['Clinic','Home visits','Skilled nursing facility','Assisted living','Hospital outpatient']},
+  {k:'w_ekare',l:'Use eKare inSight for imaging?',t:'radio',o:YN}, t('w_mac','Medicare MAC (if known)'),
+  {k:'w_proc',l:'Procedures you document',t:'checks',full:1,o:['Selective debridement','Excisional debridement','Skin substitutes / grafts','NPWT','Compression','Total contact casting']},
+  {k:'w_prod',l:'Skin substitutes and products you use',t:'textarea',full:1},
+  {k:'w_pay',l:'Track nurse visits for payroll?',t:'radio',o:YN}]},
+ {id:'psych',p:'pehr',t:'Psychiatry and therapy details',f:[
+  {k:'p_svc',l:'Services',t:'checks',full:1,o:['Medication management','Individual therapy','Family / couples therapy','Group therapy','IOP / PHP','Psychological testing','Case management']},
+  {k:'p_clin',l:'Clinician types',t:'checks',full:1,o:['Psychiatrist','PMHNP','Psychologist','LCSW','LPC','LMFT','Peer specialist']},
+  {k:'p_scr',l:'Screenings you require',t:'checks',full:1,o:['PHQ-9','GAD-7','C-SSRS','AIMS','AUDIT / DAST','MDQ']},
+  {k:'p_tele',l:'Telehealth platform',t:'select',o:['Doxy.me','Other','None']},
+  {k:'p_con',l:'State or county contracts (e.g. HCBS-AMH, LMHA)',t:'textarea',full:1},
+  {k:'p_pa',l:'Payers that require prior authorization',t:'textarea',full:1},
+  {k:'p_forms',l:'State-specific consents you use',t:'textarea',full:1}]},
+ {id:'hospice',p:'hehr',t:'Hospice details',f:[
+  t('h_ccn','Medicare CCN',{r:1}), t('h_cert','Medicare certification date',{t:'date'}),
+  {k:'h_loc',l:'Levels of care provided',t:'checks',full:1,o:['Routine home care','Continuous home care','Inpatient respite','General inpatient']},
+  {k:'h_fac',l:'Contracted GIP and respite facilities',t:'textarea',full:1},
+  {k:'h_idg',l:'IDG meeting schedule',t:'select',o:['Weekly','Every two weeks']}, t('h_md','Medical director'),
+  t('h_rx','Pharmacy vendor'), t('h_dme','DME vendor'), t('h_adc','Average daily census',{t:'number'}), t('h_hope','Who submits HOPE to iQIES?'),
+  {k:'h_ber',l:'Track bereavement and volunteer hours in the EHR?',t:'radio',o:YN}]},
+ {id:'primary',p:'mehr',t:'Primary care details',f:[
+  {k:'m_svc',l:'Services',t:'checks',full:1,o:['Office visits','Annual wellness visits','Transitional care management','Chronic care management','Home visits','Telehealth']},
+  t('m_lab','Lab and imaging partners',{full:1}), {k:'m_tpl',l:'Visit note templates you rely on',t:'textarea',full:1}]},
+ {id:'intake',p:'intake',t:'Referral intake details',f:[
+  {k:'i_src',l:'Referral sources',t:'checks',full:1,o:['Hospitals','Home health agencies','Physician offices','Skilled nursing facilities','Self-referral']},
+  {k:'i_ch',l:'How referrals arrive',t:'checks',full:1,o:['Email','Fax','Phone','Web form']},
+  t('i_box','Referral mailbox address',{t:'email'}), t('i_vol','Referrals per month',{t:'number'}),
+  {k:'i_route',l:'Where should accepted referrals go?',t:'textarea',full:1}]},
+ {id:'hr',p:'hris',t:'HR and compliance details',f:[
+  t('r_emp','Number of employees',{t:'number'}), {k:'r_qbo',l:'Using QuickBooks Online Payroll?',t:'radio',o:YN},
+  {k:'r_lob',l:'Lines of business',t:'checks',full:1,o:['Clinic','Home visits','Hospice','Behavioral health']},
+  {k:'r_ck',l:'Run background checks through Checkr?',t:'radio',o:YN},
+  {k:'r_cred',l:'Staff credential types',t:'textarea',full:1},
+  {k:'r_docs',l:'Onboarding documents your state requires (if known)',t:'textarea',full:1}]},
+ {id:'review',t:'Review and submit',f:[
+  {k:'nophi',l:'This questionnaire contains no patient information.',t:'confirm',r:1,full:1},
+  {k:'accurate',l:'The information is accurate to the best of my knowledge.',t:'confirm',r:1,full:1},
+  t('sig','Your full name',{r:1}), t('sigtitle','Your title',{r:1})]}
+];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data={};
+try{data=JSON.parse(localStorage.getItem(DRAFT)||'{}')}catch(e){data={}}
+const saveDraft=()=>{try{localStorage.setItem(DRAFT,JSON.stringify(data))}catch(e){}};
+
+$('#prodGrid').innerHTML=PRODUCTS.map(p=>`<div class="prod"><span class="tag" style="background:${p.col}">${p.n}</span><h3>${p.d}</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const codesFor=d=>PRODUCTS.filter(p=>(d.products||[]).includes(p.n)).map(p=>p.c);
+const visible=()=>{const c=codesFor(data);return SECTIONS.filter(s=>!s.p||c.includes(s.p))};
+const get=(path)=>path.split('.').reduce((o,k)=>o==null?o:o[k],data);
+const set=(path,v)=>{const ks=path.split('.');let o=data;ks.slice(0,-1).forEach((k,i)=>{if(o[k]==null)o[k]=/^\d+$/.test(ks[i+1])?[]:{};o=o[k]});o[ks.at(-1)]=v};
+const hostsHtml=()=>{const s=(data.slug||'').trim();const c=codesFor(data);if(!c.length)return '<small>Select products above to see your addresses.</small>';return '<span class="lbl">Your addresses</span><div class="hosts">'+c.map(x=>esc((s||'yourpractice')+'-'+x+'.rekunhealth.com')).join('<br>')+'</div>'};
+
+function field(f,path,req){
+  const v=get(path), id='f_'+path.replace(/\./g,'_'), r=f.r?'<span class="req" aria-hidden="true"> *</span>':'';
+  const cls='f'+(f.full||['checks','textarea','confirm'].includes(f.t)&&f.full!==0?' full':'');
+  const help=f.h?`<small>${esc(f.h)}</small>`:'';
+  const err='<span class="err">Please complete this.</span>';
+  if(f.t==='hosts')return `<div class="f full" id="hostsBox">${hostsHtml()}</div>`;
+  if(f.t==='checks'||f.t==='radio'){const arr=f.t==='checks'?(v||[]):[v];return `<fieldset class="${cls}" data-p="${path}" ${f.r?'data-r="1"':''} style="border:0;padding:0;margin:0"><legend class="lbl" style="font-weight:700;color:var(--ink);font-size:14px;margin-bottom:6px">${esc(f.l)}${r}</legend><div class="opts">${f.o.map(o=>`<label><input type="${f.t==='checks'?'checkbox':'radio'}" name="${path}" value="${esc(o)}" ${arr.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>${help}${err}</fieldset>`}
+  if(f.t==='confirm')return `<div class="f full" data-p="${path}" data-r="1"><div class="opts"><label><input type="checkbox" name="${path}" ${v?'checked':''}>${esc(f.l)}<span class="req" aria-hidden="true"> *</span></label></div>${err}</div>`;
+  let ctl;
+  if(f.t==='select')ctl=`<select id="${id}" name="${path}"><option value="">Select…</option>${f.o.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else if(f.t==='textarea')ctl=`<textarea id="${id}" name="${path}" placeholder="${esc(f.ph||'')}">${esc(v)}</textarea>`;
+  else if(f.t==='color')ctl=`<input type="color" id="${id}" name="${path}" value="${esc(v||'#124f75')}">`;
+  else ctl=`<input type="${f.t}" id="${id}" name="${path}" value="${esc(v)}" ${f.pat?`pattern="${f.pat}"`:''} ${f.t==='number'?'min="0" inputmode="numeric"':''}>`;
+  return `<div class="${cls}" data-p="${path}" ${f.r?'data-r="1"':''} ${f.pat?`data-pat="${f.pat}"`:''}><label for="${id}">${esc(f.l)}${r}</label>${ctl}${help}${err}</div>`;
+}
+function repeat(f){
+  let items=data[f.k];if(!Array.isArray(items)||!items.length){items=Array.from({length:f.min||1},()=>({}));data[f.k]=items}
+  return `<div class="f full">${items.map((it,i)=>`<div class="rep"><div class="rh"><span>${esc(f.l)} ${i+1}</span>${items.length>(f.min||1)?`<button type="button" class="link" data-del="${f.k}.${i}">Remove</button>`:''}</div><div class="fields">${f.f.map(x=>field(x,`${f.k}.${i}.${x.k}`)).join('')}</div></div>`).join('')}<div><button type="button" class="btn alt" data-add="${f.k}">Add ${esc(f.l.toLowerCase())}</button></div></div>`;
+}
+function render(){
+  const vs=visible();
+  $('#secs').innerHTML=vs.map(s=>`<section class="sec" id="sec-${s.id}"><h3>${esc(s.t)}${s.p?'<span class="badge">'+esc(PRODUCTS.find(p=>p.c===s.p).n)+'</span>':''}</h3>${s.h?`<p class="hint">${esc(s.h)}</p>`:'<div style="height:12px"></div>'}<div class="fields">${s.f.map(f=>f.t==='repeat'?repeat(f):field(f,f.k)).join('')}</div></section>`).join('');
+  toc();
+}
+const filled=v=>Array.isArray(v)?v.length>0:(v!==undefined&&v!==null&&v!==''&&v!==false);
+function missing(scope){return [...scope.querySelectorAll('[data-r]')].filter(el=>{const v=get(el.dataset.p);if(!filled(v))return true;if(el.dataset.pat&&!new RegExp(el.dataset.pat).test(v))return true;return false})}
+function toc(){
+  $('#toc').innerHTML=visible().map(s=>{const sec=document.getElementById('sec-'+s.id);const req=sec?sec.querySelectorAll('[data-r]').length:0;const miss=sec?missing(sec).length:0;return `<a href="#onboarding" data-go="sec-${s.id}" class="${req&&!miss?'done':''}">${esc(s.t)}<i>${req?(miss?miss+' left':'✓'):''}</i></a>`}).join('');
+}
+const form=$('#form');
+form.addEventListener('input',e=>{
+  const el=e.target,p=el.name;if(!p)return;
+  if(el.type==='checkbox'&&!el.closest('[data-p]')?.matches('fieldset')){set(p,el.checked)}
+  else if(el.type==='checkbox'){set(p,[...form.querySelectorAll(`input[name="${CSS.escape(p)}"]:checked`)].map(x=>x.value))}
+  else set(p,el.value);
+  if(p==='slug'){data.slug=el.value=el.value.toLowerCase().replace(/[^a-z0-9-]/g,'')}
+  el.closest('.f')?.classList.remove('bad');
+  saveDraft();
+  if(p==='products')render(); else {if(p==='slug'){const h=$('#hostsBox');if(h)h.innerHTML=hostsHtml()}toc()}
+});
+form.addEventListener('click',e=>{
+  const a=e.target.dataset.add,d=e.target.dataset.del;
+  if(a){data[a].push({});saveDraft();render()}
+  if(d){const[k,i]=d.split('.');data[k].splice(+i,1);saveDraft();render()}
+});
+$('#toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.go)?.scrollIntoView({behavior:'smooth'})});
+let clearArmed=false;
+$('#clearBtn').addEventListener('click',()=>{if(!clearArmed){clearArmed=true;$('#msg').textContent='Click "Clear draft" again to erase all answers.';setTimeout(()=>clearArmed=false,5000);return}data={};saveDraft();render();$('#msg').textContent='Draft cleared.';clearArmed=false});
+
+const summary=d=>{const c=codesFor(d);return {practice:{legal:d.legal,dba:d.dba,slug:d.slug,display:d.display,state:d.state,time_zone:(d.tz||'').split(' ')[0],ein:d.ein,group_npi:d.npi},products:c,hosts:c.map(x=>`${d.slug}-${x}.rekunhealth.com`)}};
+let lastPayload=null;
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  const miss=missing(form);
+  if(miss.length){miss.forEach(m=>m.classList.add('bad'));miss[0].scrollIntoView({behavior:'smooth',block:'center'});$('#msg').textContent=`${miss.length} required ${miss.length===1?'answer is':'answers are'} missing.`;toc();return}
+  const btn=$('#sendBtn');btn.disabled=true;$('#msg').textContent='Submitting…';
+  const now=new Date();let ref='RHS-'+now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+(data.slug||'practice').toUpperCase();
+  lastPayload={ref,submitted_at:now.toISOString(),status:'new',build:summary(data),answers:JSON.parse(JSON.stringify(data))};
+  let saved=false;
+  if(ENDPOINT){try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:lastPayload.answers,_t:Date.now()-STARTED,_hp:$('#hp').value})});if(r.ok){saved=true;const j=await r.json().catch(()=>({}));if(j.ref){ref=j.ref;lastPayload.ref=j.ref}}else if(r.status===400){const j=await r.json().catch(()=>({}));btn.disabled=false;$('#msg').textContent=j.error||'Some answers need attention.';return}}catch(err){}}
+  if(!saved&&!HOSTED){try{const db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),12000))]);const u=db&&await window.claude.use('user');const id=u&&await u.id();if(db&&id){await db.collection('onboarding').doc(id).set(lastPayload);saved=true}}catch(err){}}
+  btn.disabled=false;$('#msg').textContent='';
+  $('#refOut').textContent=ref;
+  $('#thanksText').textContent=saved?'Our onboarding team will review your answers and contact your primary contact within two business days to schedule tenant setup.':'We could not send your answers from this page. Please use Copy my answers and email them to info@rekunhealth.com, or call +1 (281) 725-6182.';
+  location.hash='thanks';
+});
+$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(lastPayload||{answers:data},null,2));$('#copyMsg').textContent='Copied. Paste into an email to info@rekunhealth.com.'}catch(e){$('#copyMsg').textContent='Copy was blocked by the browser.'}});
+
+function showSubs(list){
+  const box=$('#subList');
+  if(!list.length){box.innerHTML='<p>No submissions yet.</p>';return}
+  const rows=list.slice().sort((a,b)=>String(b.submitted_at).localeCompare(String(a.submitted_at)));
+    box.innerHTML=rows.map((s,i)=>{const a=s.answers||{},b=s.build||{};const dl=[['Submitted',String(s.submitted_at||'').slice(0,10)],['Legal name',a.legal],['Short name',a.slug],['State / time zone',(a.state||'')+' · '+(a.tz||'')],['Products',(b.products||[]).join(', ')],['Hostnames',(b.hosts||[]).join(', ')],['Group NPI',a.npi],['Locations',(a.locations||[]).length],['Providers',(a.providers||[]).length],['Primary contact',[a.pc_name,a.pc_email,a.pc_phone].filter(Boolean).join(' · ')],['Administrator',[a.ad_name,a.ad_email].filter(Boolean).join(' · ')],['BAA signer',[a.baa_name,a.baa_title,a.baa_email].filter(Boolean).join(' · ')],['Current EHR',a.ehr],['Clearinghouse',a.prefch]];return `<article class="sub"><h3>${esc(a.display||a.legal||'Practice')}</h3><p style="margin:0;font-size:14px">${esc(s.ref)} · ${esc(s.status)}</p><dl>${dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><details><summary>Full answers (JSON)</summary><button class="link" type="button" data-copy="${i}">Copy JSON</button><pre>${esc(JSON.stringify(s,null,2))}</pre></details></article>`}).join('');
+    box.onclick=async e=>{const i=e.target.dataset.copy;if(i==null)return;try{await navigator.clipboard.writeText(JSON.stringify(rows[+i],null,2));e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked'}};
+}
+async function loadSubs(){
+  const box=$('#subList');
+  if(HOSTED){
+    try{
+      const r=await fetch('/api/submissions',{headers:{Accept:'application/json'}});
+      if(r.status===401||r.status===403||r.redirected){box.innerHTML='<p>Rekun staff only. <a href="/.auth/login/aad?post_login_redirect_uri=/%23submissions">Sign in with your Microsoft account</a>.</p>';return}
+      const j=await r.json();showSubs(j.items||[]);
+    }catch(err){box.innerHTML='<p>Could not load submissions. <a href="/.auth/login/aad?post_login_redirect_uri=/%23submissions">Sign in</a> and try again.</p>'}
+    return;
+  }
+  try{
+    const db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),12000))]);
+    if(!db){box.innerHTML='<p>Submissions are visible to Rekun staff only.</p>';return}
+    const snap=await db.collection('onboarding').get();
+    showSubs(snap.docs.map(d=>d.data()));
+  }catch(err){box.innerHTML='<p>Submissions are visible to Rekun staff only.</p>'}
+}
+
+const VIEWS=['onboarding','thanks','submissions'];
+function route(){
+  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
+  document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==v);
+  if(v==='onboarding'){if(!$('#secs').children.length)render();window.scrollTo(0,0)}
+  else if(v==='submissions'){loadSubs();window.scrollTo(0,0)}
+  else if(v==='thanks')window.scrollTo(0,0);
+  else{const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
