@@ -27,14 +27,17 @@ In Azure Cloud Shell (Bash):
 cd ~ && git clone https://github.com/VeloxMedical/rekunhealth-site.git
 cd ~/rekunhealth-site
 ./scripts/azure-setup.sh create        # storage, Static Web App, settings, GitHub secret, first deploy
-# add the DNS records it prints in Namecheap (CNAME www, ALIAS @)
-./scripts/azure-setup.sh domains       # attaches www + apex; prints the apex TXT token
-# add the TXT record in Namecheap, wait for validation
+# cPanel (Namecheap hosting) -> Zone Editor: set CNAME www -> the default hostname it prints
+./scripts/azure-setup.sh domains       # attaches www.rekunhealth.com (free managed certificate)
+# cPanel -> Redirects: permanent 301 rekunhealth.com -> https://www.rekunhealth.com/
 ./scripts/azure-setup.sh status
 ./scripts/azure-setup.sh invite you@yourdomain.com   # staff access to submissions
 ```
 
 App settings (set by the script): `ONBOARDING_STORAGE`, `SITE_URL`, `NOTIFY_TO`, and optionally `RESEND_API_KEY` + `NOTIFY_FROM` for staff emails.
+
+## DNS
+rekunhealth.com's nameservers are Namecheap hosting (`dns1/dns2.namecheaphosting.com`), so records are edited in the hosting cPanel Zone Editor. Email (MX `mx1-3-hosting.jellyfish.systems`) stays on that hosting and is not affected. Only `www` points to Azure; the bare domain stays on the hosting and redirects to www.
 
 ## Develop
 ```bash

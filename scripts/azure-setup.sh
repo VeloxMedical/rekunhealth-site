@@ -2,8 +2,8 @@
 # Sets up hosting for www.rekunhealth.com in Azure. Run in Azure Cloud Shell (Bash).
 #
 #   ./scripts/azure-setup.sh create              # storage + Static Web App + settings + GitHub secret
-#   ./scripts/azure-setup.sh domains             # after the DNS records are in Namecheap: attach www + apex
-#   ./scripts/azure-setup.sh status              # show hostnames, apex TXT token, domain status
+#   ./scripts/azure-setup.sh domains             # after the www CNAME is in cPanel Zone Editor: attach www.rekunhealth.com
+#   ./scripts/azure-setup.sh status              # show the default hostname, DNS record to add, domain status
 #   ./scripts/azure-setup.sh invite you@x.com    # give a Microsoft account the "staff" role (submissions page)
 #
 # Safe to re-run: every step checks before it creates.
@@ -65,12 +65,13 @@ create() {
   status
 }
 
+# rekunhealth.com uses Namecheap hosting DNS (cPanel), which has no ALIAS record type, and its email
+# (MX) runs on that hosting. So only www moves to Azure; the bare domain stays on the hosting and
+# 301-redirects to https://www.rekunhealth.com (cPanel -> Domains -> Redirects).
 domains() {
-  say "Attach $SITE (needs CNAME www -> default hostname in Namecheap)"
+  say "Attach $SITE (needs CNAME www -> default hostname in cPanel Zone Editor)"
   az staticwebapp hostname set -n "$SWA" -g "$RG" --hostname "$SITE" --no-wait -o none || true
-  say "Attach $APEX (validated by TXT record)"
-  az staticwebapp hostname set -n "$SWA" -g "$RG" --hostname "$APEX" --validation-method dns-txt-token --no-wait -o none || true
-  sleep 20
+  sleep 30
   status
 }
 
@@ -79,11 +80,9 @@ status() {
   say "Default hostname"
   echo "$HOST"
   echo
-  echo "Namecheap records (Advanced DNS for rekunhealth.com):"
-  echo "  CNAME   www   $HOST"
-  echo "  ALIAS   @     $HOST"
-  TXT=$(az staticwebapp hostname show -n "$SWA" -g "$RG" --hostname "$APEX" --query validationToken -o tsv 2>/dev/null || true)
-  [ -n "$TXT" ] && echo "  TXT     @     $TXT"
+  echo "DNS (Namecheap hosting cPanel -> Zone Editor -> rekunhealth.com):"
+  echo "  CNAME   www.rekunhealth.com   $HOST"
+  echo "Bare domain: cPanel -> Redirects: permanent (301) $APEX -> https://$SITE/"
   say "Custom domains"
   az staticwebapp hostname list -n "$SWA" -g "$RG" --query "[].{domain:domainName,status:status}" -o table 2>/dev/null || echo "(none yet)"
 }
