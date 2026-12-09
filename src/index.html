@@ -541,7 +541,7 @@ let clearArmed=false;
 $('#clearBtn').addEventListener('click',()=>{if(!clearArmed){clearArmed=true;$('#msg').textContent='Click "Clear draft" again to erase all answers.';setTimeout(()=>clearArmed=false,5000);return}data={};saveDraft();render();$('#msg').textContent='Draft cleared.';clearArmed=false});
 
 const summary=d=>{const c=codesFor(d);return {practice:{legal:d.legal,dba:d.dba,slug:d.slug,display:d.display,state:d.state,time_zone:(d.tz||'').split(' ')[0],ein:d.ein,group_npi:d.npi},products:c,hosts:c.map(x=>`${d.slug}-${x}.rekunhealth.com`)}};
-let lastPayload=null;
+let lastPayload=null,lastSaved=false;
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
@@ -553,12 +553,12 @@ form.addEventListener('submit',async e=>{
   let saved=false;
   if(ENDPOINT){try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:lastPayload.answers,_t:Date.now()-STARTED,_hp:$('#hp').value})});if(r.ok){saved=true;const j=await r.json().catch(()=>({}));if(j.ref){ref=j.ref;lastPayload.ref=j.ref}}else if(r.status===400){const j=await r.json().catch(()=>({}));btn.disabled=false;$('#msg').textContent=j.error||'Some answers need attention.';return}}catch(err){}}
   if(!saved&&!HOSTED){try{const db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),12000))]);const u=db&&await window.claude.use('user');const id=u&&await u.id();if(db&&id){await db.collection('onboarding').doc(id).set(lastPayload);saved=true}}catch(err){}}
-  btn.disabled=false;$('#msg').textContent='';
+  btn.disabled=false;$('#msg').textContent='';lastSaved=saved;$('#copyMsg').textContent='';
   $('#refOut').textContent=ref;
   $('#thanksText').textContent=saved?'Our onboarding team will review your answers and contact your primary contact within two business days to schedule tenant setup.':'We could not send your answers from this page. Please use Copy my answers and email them to info@rekunhealth.com, or call +1 (281) 725-6182.';
   location.hash='thanks';
 });
-$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(lastPayload||{answers:data},null,2));$('#copyMsg').textContent='Copied. Paste into an email to info@rekunhealth.com.'}catch(e){$('#copyMsg').textContent='Copy was blocked by the browser.'}});
+$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(lastPayload||{answers:data},null,2));$('#copyMsg').textContent=lastSaved?'Copied a copy of your answers for your records.':'Copied. Paste into an email to info@rekunhealth.com.'}catch(e){$('#copyMsg').textContent='Copy was blocked by the browser.'}});
 
 function showSubs(list){
   const box=$('#subList');
