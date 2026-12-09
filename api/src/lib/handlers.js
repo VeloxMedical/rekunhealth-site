@@ -2,6 +2,7 @@
 // Request handling kept free of the Functions runtime so it can be unit tested.
 const crypto = require('node:crypto');
 const { validate } = require('./validate');
+const team = require('./team');
 
 const MAX_BODY = 200 * 1024;
 const MIN_FILL_MS = 8000;           // faster than this is a bot
@@ -52,9 +53,52 @@ async function submit({ text, ip, now = new Date() }, deps) {
   return { status: 200, body: { ok: true, ref: record.ref } };
 }
 
+/** Who is signed in and what they may do. deps.getTeam() -> { members, etag } */
+async function access(headers, deps) {
+  const who = team.principal(headers);
+  if (!who) return { who: null, role: null };
+  const { members, etag } = await deps.getTeam();
+  return { who, role: team.roleOf(who, members), members, etag };
+}
+
+async function me({ headers }, deps) {
+  const a = await access(headers, deps);
+  if (!a.who) return { status: 401, body: { error: 'Sign in first.' } };
+  return { status: 200, body: { email: a.who.email, role: a.role } };
+}
+
 async function submissions({ headers }, deps) {
-  if (!roles(headers).includes('staff')) return { status: 403, body: { error: 'Staff only.' } };
+  const a = await access(headers, deps);
+  if (!a.who) return { status: 401, body: { error: 'Sign in first.' } };
+  if (!a.role) return { status: 403, body: { error: 'Staff only.' } };
   return { status: 200, body: { items: await deps.list() } };
 }
 
-module.exports = { submit, submissions, makeRef, roles, limited, _hits: hits };
+async function teamList({ headers }, deps) {
+  const a = await access(headers, deps);
+  if (!a.who) return { status: 401, body: { error: 'Sign in first.' } };
+  if (a.role !== 'admin') return { status: 403, body: { error: 'Admins only.' } };
+  const permanent = team.envAdmins().map((email) => ({ email, role: 'admin', permanent: true }));
+  return { status: 200, body: { members: [...permanent, ...(a.members || []).filter((m) => !team.envAdmins().includes(m.email))], log: await deps.auditList() } };
+}
+
+async function teamChange({ headers, text }, deps) {
+  // Only same-site script calls: a cross-site form cannot set this header.
+  if (headers.get('x-requested-with') !== 'rekun') return { status: 400, body: { error: 'Bad request.' } };
+  const a = await access(headers, deps);
+  if (!a.who) return { status: 401, body: { error: 'Sign in first.' } };
+  if (a.role !== 'admin') return { status: 403, body: { error: 'Admins only.' } };
+  let body;
+  try { body = JSON.parse(text || '{}'); } catch { return { status: 400, body: { error: 'Bad request.' } }; }
+  const now = new Date();
+  const r = team.applyChange(a.members, body, a.who.email, now);
+  if (r.error) return { status: 400, body: { error: r.error } };
+  try { await deps.saveTeam(r.members, a.etag); } catch (e) {
+    if (e.conflict) return { status: 409, body: { error: 'Someone else changed the team at the same time. Reload and try again.' } };
+    throw e;
+  }
+  await deps.audit({ at: now.toISOString(), by: a.who.email, ...r.change });
+  return { status: 200, body: { ok: true, members: r.members } };
+}
+
+module.exports = { submit, submissions, me, teamList, teamChange, makeRef, roles, limited, _hits: hits };

@@ -26,13 +26,40 @@ app.http('onboarding', {
   },
 });
 
+const teamDeps = { getTeam: store.getTeam, saveTeam: store.saveTeam, audit: store.audit, auditList: store.auditList, list: store.list };
+const reply = (r) => ({ status: r.status, headers: JSON_HEADERS, jsonBody: r.body });
+
+app.http('me', {
+  methods: ['GET'], authLevel: 'anonymous', route: 'me',
+  handler: async (req, ctx) => {
+    try { return reply(await h.me({ headers: req.headers }, teamDeps)); } catch (e) {
+      ctx.error(`me failed: ${e.message}`); return reply({ status: 500, body: { error: 'Could not check your access.' } });
+    }
+  },
+});
+
+app.http('team', {
+  methods: ['GET', 'POST'], authLevel: 'anonymous', route: 'team',
+  handler: async (req, ctx) => {
+    try {
+      const r = req.method === 'GET'
+        ? await h.teamList({ headers: req.headers }, teamDeps)
+        : await h.teamChange({ headers: req.headers, text: await req.text() }, teamDeps);
+      if (req.method === 'POST' && r.status === 200) ctx.log('team changed');
+      return reply(r);
+    } catch (e) {
+      ctx.error(`team failed: ${e.message}`); return reply({ status: 500, body: { error: 'Could not update the team.' } });
+    }
+  },
+});
+
 app.http('submissions', {
   methods: ['GET'],
-  authLevel: 'anonymous', // protected by the staff role in staticwebapp.config.json and checked again here
+  authLevel: 'anonymous', // sign-in required by staticwebapp.config.json; staff list checked here
   route: 'submissions',
   handler: async (req, ctx) => {
     try {
-      const r = await h.submissions({ headers: req.headers }, { list: store.list });
+      const r = await h.submissions({ headers: req.headers }, teamDeps);
       return { status: r.status, headers: JSON_HEADERS, jsonBody: r.body };
     } catch (e) {
       ctx.error(`submissions failed: ${e.message}`);

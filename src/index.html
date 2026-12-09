@@ -330,6 +330,14 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
 .subs{display:grid;gap:18px;margin-top:20px}
 .sub{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px}
 .sub dl{display:grid;grid-template-columns:12em minmax(0,1fr);gap:6px 16px;margin:12px 0}.sub dt{font-weight:700;color:var(--ink);font-size:14px}.sub dd{margin:0;font-size:14px;overflow-wrap:anywhere}
+.who{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px;margin:6px 0 18px}.who b{color:var(--ink)}
+.team{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px;margin-bottom:24px}
+.tadd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.ttab{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.ttab th{text-align:left;font-size:13px;color:var(--body);padding:8px 8px 8px 0;border-bottom:1px solid var(--rule)}
+.ttab td{padding:10px 8px 10px 0;border-bottom:1px solid var(--rule);vertical-align:middle;color:var(--ink);overflow-wrap:anywhere}.ttab td small{color:var(--body)}
+.tag2{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--sky)}.tag2.ad{background:var(--peach)}
+.tlog{margin:8px 0 0;padding-left:18px;font-size:14px}
+@media(max-width:700px){.tadd{grid-template-columns:minmax(0,1fr)}}
 .sub pre{background:var(--bg);border-radius:8px;padding:12px;font-size:12px;max-height:340px;overflow:auto;white-space:pre}
 @media(max-width:600px){.sub dl{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -337,6 +345,19 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
   <p class="eyebrow">Rekun staff</p>
   <h1>Onboarding submissions</h1>
   <p>Each card is a tenant build sheet: practice record, state and time zone, products with their hostnames, and contacts. Copy the JSON for the new-practice script.</p>
+  <div id="whoBar" class="who" hidden></div>
+  <section id="teamBox" class="team" hidden aria-labelledby="teamH">
+    <h2 id="teamH" style="font-size:26px">Team</h2>
+    <p style="font-size:14px;margin-bottom:14px">People on this list sign in with their Microsoft account and see the submissions. Admins can also add and remove people. Changes take effect at once.</p>
+    <form id="teamForm" class="tadd" novalidate>
+      <label class="f"><span class="lbl">Email</span><input type="email" id="tEmail" placeholder="name@rekunhealth.com" autocomplete="off"></label>
+      <label class="f"><span class="lbl">Access</span><select id="tRole"><option value="staff">Staff: view submissions</option><option value="admin">Admin: also manage the team</option></select></label>
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <p class="msg" id="teamMsg" role="status"></p>
+    <table class="ttab stack"><thead><tr><th>Person</th><th>Access</th><th>Added</th><th></th></tr></thead><tbody id="teamRows"></tbody></table>
+    <details style="margin-top:14px"><summary>Recent changes</summary><ul id="teamLog" class="tlog"></ul></details>
+  </section>
   <div class="subs" id="subList"><p>Loading…</p></div>
 </div></section>
 
@@ -585,9 +606,47 @@ function showSubs(list){
     box.innerHTML=rows.map((s,i)=>{const a=s.answers||{},b=s.build||{};const dl=[['Submitted',String(s.submitted_at||'').slice(0,10)],['Legal name',a.legal],['Short name',a.slug],['State / time zone',(a.state||'')+' · '+(a.tz||'')],['Products',codesFor(a).map(c=>PRODUCTS.find(x=>x.c===c).n).join(', ')],['Addresses',codesFor(a).map(c=>a.slug+'-'+HOSTCODE[c]+'.rekunhealth.com').join(', ')],['Group NPI',a.npi],['Locations',(a.locations||[]).length],['Providers',(a.providers||[]).length],['Primary contact',[a.pc_name,a.pc_email,a.pc_phone].filter(Boolean).join(' · ')],['Administrator',[a.ad_name,a.ad_email].filter(Boolean).join(' · ')],['BAA signer',[a.baa_name,a.baa_title,a.baa_email].filter(Boolean).join(' · ')],['Current EHR',a.ehr],['Clearinghouse',a.prefch]];return `<article class="sub"><h3>${esc(a.display||a.legal||'Practice')}</h3><p style="margin:0;font-size:14px">${esc(s.ref)} · ${esc(s.status)}</p><dl>${dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><details open><summary>Set up this practice</summary>${setupHtml(a,i)}<p style="font-size:13px">The script creates the database and file storage, registers the practice, prints the DNS records to add in cPanel Zone Editor, and ends with the setup link and one-time token for the practice's first administrator.</p></details><details><summary>Full answers (JSON)</summary><button class="link" type="button" data-copy="${i}">Copy JSON</button><pre>${esc(JSON.stringify(s,null,2))}</pre></details></article>`}).join('');
     box.onclick=async e=>{const cmd=e.target.dataset.cmd;if(cmd){const[ix,c,env]=cmd.split('|');try{await navigator.clipboard.writeText(setupCmd(rows[+ix].answers||{},c,env));e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked'}return}const i=e.target.dataset.copy;if(i==null)return;try{await navigator.clipboard.writeText(JSON.stringify(rows[+i],null,2));e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked'}};
 }
+let ME='',teamArmed='';
+async function teamPost(body){
+  const r=await fetch('/api/team',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'rekun',Accept:'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Could not update the team.');return j;
+}
+async function loadTeam(){
+  const msg=$('#teamMsg');
+  try{
+    const r=await fetch('/api/team',{headers:{Accept:'application/json'}});const j=await r.json();
+    if(!r.ok){msg.textContent=j.error||'Could not load the team.';return}
+    const fmt=t=>t?new Date(t).toLocaleDateString():'';
+    $('#teamRows').innerHTML=(j.members||[]).map(m=>`<tr><td>${esc(m.email)}${m.email===ME?' <small>(you)</small>':''}</td><td><span class="tag2 ${m.role==='admin'?'ad':''}">${m.role==='admin'?'Admin':'Staff'}</span>${m.permanent?' <small>permanent</small>':''}</td><td><small>${m.permanent?'Azure setting':esc(fmt(m.added_at)+(m.added_by?' by '+m.added_by:''))}</small></td><td style="text-align:right;white-space:nowrap">${m.permanent||m.email===ME?'':`<button class="link" type="button" data-trole="${esc(m.email)}|${m.role==='admin'?'staff':'admin'}">${m.role==='admin'?'Make staff':'Make admin'}</button><button class="link" type="button" data-tdel="${esc(m.email)}">${teamArmed===m.email?'Click again to remove':'Remove'}</button>`}</td></tr>`).join('')||'<tr><td colspan="4">No one yet.</td></tr>';
+    const act={add:'added',remove:'removed','change-role':'changed access for'};
+    $('#teamLog').innerHTML=(j.log||[]).slice(0,15).map(l=>`<li>${esc(new Date(l.at).toLocaleString())}: ${esc(l.by)} ${esc(act[l.action]||l.action)} ${esc(l.email)}${l.role?' ('+esc(l.role)+')':''}</li>`).join('')||'<li>No changes yet.</li>';
+  }catch(err){msg.textContent='Could not load the team.'}
+}
+$('#teamForm').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('#teamMsg'),email=$('#tEmail').value.trim(),role=$('#tRole').value;
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){msg.textContent='Enter a valid email address.';return}
+  msg.textContent='Saving…';
+  try{await teamPost({action:'add',email,role});$('#tEmail').value='';msg.textContent=`${email} can now sign in at www.rekunhealth.com/#submissions with their Microsoft account.`;loadTeam()}catch(err){msg.textContent=err.message}
+});
+$('#teamRows').addEventListener('click',async e=>{
+  const msg=$('#teamMsg'),d=e.target.dataset;
+  try{
+    if(d.trole){const[email,role]=d.trole.split('|');msg.textContent='Saving…';await teamPost({action:'add',email,role});msg.textContent=`${email} is now ${role==='admin'?'an admin':'staff'}.`;loadTeam()}
+    if(d.tdel){if(teamArmed!==d.tdel){teamArmed=d.tdel;loadTeam();setTimeout(()=>{if(teamArmed===d.tdel){teamArmed='';loadTeam()}},5000);return}
+      teamArmed='';msg.textContent='Removing…';await teamPost({action:'remove',email:d.tdel});msg.textContent=`${d.tdel} no longer has access.`;loadTeam()}
+  }catch(err){msg.textContent=err.message}
+});
 async function loadSubs(){
   const box=$('#subList');
   if(HOSTED){
+    const login='/.auth/login/aad?post_login_redirect_uri=/%23submissions',logout='/.auth/logout?post_logout_redirect_uri=/%23submissions';
+    let me=null;
+    try{const r=await fetch('/api/me',{headers:{Accept:'application/json'}});if(r.ok&&!r.redirected)me=await r.json()}catch(err){}
+    const bar=$('#whoBar');
+    if(!me){bar.hidden=true;$('#teamBox').hidden=true;box.innerHTML=`<p>Rekun staff only. <a href="${login}">Sign in with your Microsoft account</a>.</p>`;return}
+    bar.hidden=false;bar.innerHTML=`<span>Signed in as <b>${esc(me.email)}</b>${me.role?` · ${me.role==='admin'?'Admin':'Staff'}`:''}</span><a href="${logout}">Sign out</a>`;
+    if(!me.role){$('#teamBox').hidden=true;box.innerHTML=`<p>This account is not on the Rekun staff list. Ask a Rekun admin to add <b>${esc(me.email)}</b> on the Team panel, then reload this page. Signed in with the wrong account? <a href="${logout}">Sign out</a> and sign in again.</p>`;return}
+    if(me.role==='admin'){ME=me.email;$('#teamBox').hidden=false;loadTeam()}else $('#teamBox').hidden=true;
     try{
       const r=await fetch('/api/submissions',{headers:{Accept:'application/json'}});
       if(r.status===401||r.status===403||r.redirected){box.innerHTML='<p>Rekun staff only. <a href="/.auth/login/aad?post_login_redirect_uri=/%23submissions">Sign in with your Microsoft account</a>.</p>';return}

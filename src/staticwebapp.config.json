@@ -3,7 +3,19 @@
     {
       "route": "/api/submissions",
       "allowedRoles": [
-        "staff"
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/api/me",
+      "allowedRoles": [
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/api/team",
+      "allowedRoles": [
+        "authenticated"
       ]
     },
     {

@@ -104,10 +104,10 @@ test('a failed staff email does not lose the submission', async () => {
   assert.equal(d.saved.length, 1);
 });
 
-test('submissions list needs the staff role', async () => {
-  const d = deps();
-  assert.equal((await h.submissions({ headers: hdrs() }, d)).status, 403);
-  const p = (roles) => Buffer.from(JSON.stringify({ userRoles: roles })).toString('base64');
+test('submissions list needs sign-in and staff access', async () => {
+  const d = { ...deps(), getTeam: async () => ({ members: [], etag: null }) };
+  assert.equal((await h.submissions({ headers: hdrs() }, d)).status, 401);
+  const p = (roles) => Buffer.from(JSON.stringify({ identityProvider: 'aad', userId: 'u1', userDetails: 'a@b.com', userRoles: roles })).toString('base64');
   assert.equal((await h.submissions({ headers: hdrs({ 'x-ms-client-principal': p(['anonymous', 'authenticated']) }) }, d)).status, 403);
   assert.equal((await h.submissions({ headers: hdrs({ 'x-ms-client-principal': p(['authenticated', 'staff']) }) }, d)).status, 200);
 });

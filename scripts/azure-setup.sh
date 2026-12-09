@@ -4,7 +4,8 @@
 #   ./scripts/azure-setup.sh create              # storage + Static Web App + settings + GitHub secret
 #   ./scripts/azure-setup.sh domains             # after the www CNAME is in cPanel Zone Editor: attach www.rekunhealth.com
 #   ./scripts/azure-setup.sh status              # show the default hostname, DNS record to add, domain status
-#   ./scripts/azure-setup.sh invite you@x.com    # give a Microsoft account the "staff" role (submissions page)
+#   ./scripts/azure-setup.sh admins a@x.com b@y.com  # permanent admins of the staff page (they manage the Team panel)
+#   ./scripts/azure-setup.sh invite you@x.com    # fallback: Azure invitation link with the "staff" role
 #
 # Safe to re-run: every step checks before it creates.
 set -euo pipefail
@@ -96,10 +97,19 @@ invite() {
   echo "Open that link while signed in to the Microsoft account for $email."
 }
 
+admins() {
+  [ $# -ge 1 ] || { echo "usage: $0 admins you@example.com [more@example.com ...]"; exit 1; }
+  local list; list=$(printf '%s\n' "$@" | tr 'A-Z' 'a-z' | paste -sd, -)
+  say "Permanent staff-page admins: $list"
+  az staticwebapp appsettings set -n "$SWA" -g "$RG" -o none --setting-names "STAFF_ADMINS=$list"
+  echo "Done. Sign in at https://$SITE/#submissions with one of these Microsoft accounts and use the Team panel to add others."
+}
+
 case "${1:-}" in
   create) create ;;
   domains) domains ;;
   status) status ;;
   invite) shift; invite "$@" ;;
+  admins) shift; admins "$@" ;;
   *) sed -n '2,10p' "$0"; exit 1 ;;
 esac
