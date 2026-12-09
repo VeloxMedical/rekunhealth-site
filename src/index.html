@@ -33,15 +33,15 @@ p{margin:0 0 1em}a{color:var(--navy)}
 <style>
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
-.logo b{font:400 28px Georgia,serif;color:var(--navy)}.logo span{font:700 10px Arial;letter-spacing:.2em;color:var(--body);margin-top:3px}
+.logo{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1}
+.logo img{height:36px;width:auto;max-width:none;display:block}.logo span{font:700 10px Arial;letter-spacing:.2em;color:var(--body);margin-top:5px}
 .nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center}
 .nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}.nav a:hover{color:var(--navy);text-decoration:underline}
 .nav .btn{padding:0 16px;min-height:42px;color:#fff}
 @media(max-width:760px){.nav{margin-left:0;width:100%}.nav a:not(.btn){font-size:14px}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Rekun Health Systems home"><b>Rekun</b><span>HEALTH SYSTEMS</span></a>
+  <a class="logo" href="#top" aria-label="Rekun Health Systems home"><img src="rekun-logo.png" alt="Rekun" width="123" height="36"><span>HEALTH SYSTEMS</span></a>
   <nav class="nav">
     <a href="#products">Products</a><a href="#platform">Platform</a><a href="#trust">Security</a><a href="#getting-started">Getting started</a><a href="#contact">Contact</a>
     <a class="btn" href="#onboarding">Start onboarding</a>
@@ -292,7 +292,7 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
 .foot h2{color:#fff}.foot a{color:#fff}
 .foot .cardw{background:#FFFEFA;color:#192F40;border-radius:10px;padding:26px;box-shadow:8px 8px 0 #0B3552}
 .foot .cardw p{margin:0 0 4px}.foot .cardw a{color:#124F75}
-.foot .cardw .logo b{color:#124F75}.foot .cardw .logo span{color:#405B68}
+.foot .cardw .logo span{color:#405B68}
 .foot .legal{grid-column:1/-1;border-top:1px solid #2E6B92;padding-top:16px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:800px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -303,7 +303,7 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
     <a class="btn" style="background:#fff;color:#124F75;border-color:#fff" href="#onboarding">Start onboarding</a>
   </div>
   <div class="cardw">
-    <div class="logo" style="margin-bottom:14px"><b>Rekun</b><span>HEALTH SYSTEMS</span></div>
+    <div class="logo" style="margin-bottom:14px"><img src="rekun-logo.png" alt="Rekun" width="123" height="36"><span>HEALTH SYSTEMS</span></div>
     <p><b>Rekun Health Systems</b></p>
     <p>9722 Gaston Rd Suite #150-101<br>Katy, TX 77494</p>
     <p style="margin-top:10px">Tel <a href="tel:+12817256182">+1 (281) 725-6182</a></p>
