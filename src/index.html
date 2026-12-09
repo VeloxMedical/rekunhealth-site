@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekun Health Systems</title>
-<meta name="claude:search" content="Marketing website for Rekun Health Systems, a maker of specialty EHRs, referral intake and HR software for independent practices. Visitors read about each product and the hosting model, then fill in a multi-section practice onboarding questionnaire used to set up the practice's own tenant. Warm editorial look with pastel panels and white record cards, like a clinic software brochure.">
+<meta name="claude:search" content="Marketing website for Rekun Health Systems, a maker of AI-powered specialty EHRs, referral intake and HR software for independent practices. Visitors read about each product and the hosting model, then fill in a multi-section practice onboarding questionnaire used to set up the practice's own tenant. Warm editorial look with pastel panels and white record cards, like a clinic software brochure.">
 <style>
 /* VOICE calm, plain, trustworthy clinic-software brochure
    IDEA the patient-record card: white cards with a navy header bar on pastel panels
@@ -33,7 +33,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
 <style>
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.logo{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1}
+.logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
 .logo img{height:36px;width:auto;max-width:none;display:block}.logo span{font:700 10px Arial;letter-spacing:.2em;color:var(--body);margin-top:5px}
 .nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center}
 .nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}.nav a:hover{color:var(--navy);text-decoration:underline}
@@ -43,7 +43,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Rekun Health Systems home"><img src="rekun-logo.png" alt="Rekun" width="123" height="36"><span>HEALTH SYSTEMS</span></a>
   <nav class="nav">
-    <a href="#products">Products</a><a href="#platform">Platform</a><a href="#trust">Security</a><a href="#getting-started">Getting started</a><a href="#contact">Contact</a>
+    <a href="#products">Products</a><a href="#ai">AI</a><a href="#platform">Platform</a><a href="#trust">Security</a><a href="#getting-started">Getting started</a><a href="#contact">Contact</a>
     <a class="btn" href="#onboarding">Start onboarding</a>
   </nav>
 </div></header>
@@ -53,6 +53,8 @@ p{margin:0 0 1em}a{color:var(--navy)}
 <style>
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero p.lead{font-size:19px;max-width:34em}
+.aitag{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:15px;background:var(--sky);border-radius:30px;padding:8px 16px 8px 12px;margin:0 0 18px}
+.spark{width:16px;height:16px;flex:none;background:var(--navy);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .art{position:relative;min-height:440px}.art svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{font-size:13px;color:var(--body);text-align:right;margin-top:6px}
@@ -60,9 +62,9 @@ p{margin:0 0 1em}a{color:var(--navy)}
 </style>
 <section class="band hero" id="top"><div class="wrap">
   <div>
-    <p class="eyebrow">Specialty EHRs for independent practices</p>
+    <p class="aitag"><span class="spark" aria-hidden="true"></span>AI-powered health systems for independent practices</p>
     <h1>Care looks different in every specialty</h1>
-    <p class="lead">Specialty EHRs, referral intake and HR tools for independent healthcare teams: wound care, psychiatry and therapy, hospice and primary care, built by people who run those clinics.</p>
+    <p class="lead">Specialty EHRs, referral intake and HR tools with AI built in: it drafts, checks and reads the paperwork so your team spends its time on patients. For wound care, psychiatry and therapy, hospice and primary care, built by people who run those clinics.</p>
     <div class="acts"><a class="btn" href="#onboarding">Start practice onboarding</a><a class="btn alt" href="#contact">Book a demo</a></div>
   </div>
   <div>
@@ -88,7 +90,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
         <g transform="translate(326,30)">
           <rect x="6" y="6" width="210" height="130" rx="6" fill="var(--shadow)"/><rect width="210" height="130" rx="6" fill="var(--card)"/>
           <path d="M0 6a6 6 0 0 1 6-6h198a6 6 0 0 1 6 6v28H0z" fill="#124F75"/>
-          <text x="14" y="22" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Wound history</text>
+          <text x="14" y="22" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Wound history</text><rect x="118" y="8" width="80" height="18" rx="9" fill="#DCEAF4"/><text x="127" y="21" fill="#124F75" font-family="Arial" font-weight="700" font-size="11">AI reviewed</text>
           <g fill="var(--navy)" opacity=".85"><rect x="18" y="98" width="22" height="18"/><rect x="52" y="86" width="22" height="30"/><rect x="86" y="72" width="22" height="44"/><rect x="120" y="62" width="22" height="54"/></g>
           <path d="M18 116H190" stroke="var(--rule)" stroke-width="2"/>
           <text x="152" y="76" fill="var(--body)" font-family="Arial" font-size="11">Area</text>
@@ -96,9 +98,9 @@ p{margin:0 0 1em}a{color:var(--navy)}
         <g transform="translate(326,256)">
           <rect x="6" y="6" width="210" height="150" rx="6" fill="var(--shadow)"/><rect width="210" height="150" rx="6" fill="var(--card)"/>
           <path d="M0 6a6 6 0 0 1 6-6h198a6 6 0 0 1 6 6v28H0z" fill="#124F75"/>
-          <text x="14" y="22" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Staff review queue</text>
+          <text x="14" y="22" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Staff review queue</text><rect x="134" y="8" width="64" height="18" rx="9" fill="#DCEAF4"/><text x="145" y="21" fill="#124F75" font-family="Arial" font-weight="700" font-size="11">AI read</text>
           <g font-family="Arial" font-size="12" fill="var(--ink)">
-            <circle cx="22" cy="58" r="6" fill="var(--rust)"/><text x="36" y="62">Fax referral · new</text>
+            <circle cx="22" cy="58" r="6" fill="var(--rust)"/><text x="36" y="62">Fax referral · details read</text>
             <circle cx="22" cy="88" r="6" fill="var(--navy)"/><text x="36" y="92">Email referral · eligible</text>
             <circle cx="22" cy="118" r="6" fill="var(--rule)"/><text x="36" y="122">Routed to wound care</text>
           </g>
@@ -114,13 +116,58 @@ p{margin:0 0 1em}a{color:var(--navy)}
 .prod{border-top:1px solid var(--rule);padding:22px 0 26px}
 .prod .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ink);padding:3px 10px;border-radius:20px;margin-bottom:10px}
 .prod ul{margin:10px 0 0;padding-left:18px}.prod li{margin:4px 0}
+.prod li.ai{list-style:none;margin-left:-18px;color:var(--ink)}.prod li.ai b{display:inline-block;font-size:11px;background:var(--navyfill);color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 @media(max-width:900px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.prods{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="products" style="background:var(--card)"><div class="wrap">
   <p class="eyebrow">The Rekun suite</p>
   <h2>Six products. Pick the ones your practice needs.</h2>
-  <p style="max-width:44em">Every product runs on its own, and they connect: a referral accepted in intake opens a chart in the right EHR, and a new hire in HR syncs to payroll.</p>
+  <p style="max-width:44em">Every product runs on its own, and they connect: a referral accepted in intake opens a chart in the right EHR, and a new hire in HR syncs to payroll. AI is built into the work each team does every day, marked <b style="color:var(--navy)">AI</b> below.</p>
   <div class="prods" id="prodGrid"></div>
+</div></section>
+
+
+<style>
+.aiband{background:var(--navyfill);color:#DCE8F0}
+.aiband h2,.aiband h3{color:#fff}.aiband .eyebrow{color:#A9D3F0}
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:28px 0 8px}
+.ben div{border-top:1px solid #3C7AA3;padding:18px 0}.ben p{margin:0;font-size:15px}
+.aigrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.aitab{width:100%;border-collapse:collapse;font-size:15px}.aitab th{text-align:left;color:#fff;font-weight:700;padding:10px 12px 10px 0;border-bottom:1px solid #3C7AA3;vertical-align:top;width:34%}
+.aitab td{padding:10px 0;border-bottom:1px solid #3C7AA3;vertical-align:top}
+.safe{background:#FFFEFA;color:#192F40;border-radius:12px;padding:26px;box-shadow:8px 8px 0 #0B3552}
+.safe h3{color:#192F40}.safe ul{margin:0;padding:0;list-style:none}.safe li{border-top:1px solid #D5D9D2;padding:12px 0;font-size:15px;color:#405B68}.safe li b{color:#192F40;display:block}
+@media(max-width:900px){.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.aigrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ben{grid-template-columns:minmax(0,1fr)}.aitab th{width:40%}}
+</style>
+<section class="band aiband" id="ai"><div class="wrap">
+  <p class="eyebrow">AI-powered, by design</p>
+  <h2>AI that does the paperwork, so your team can do the care</h2>
+  <p style="max-width:46em">Small practices lose hours every day to typing, re-checking and chasing paperwork. Rekun builds AI into those exact jobs: drafting notes, reviewing charts before they are signed, reading referrals and keeping credentialing on track. The AI does the first pass. Your staff make every decision.</p>
+  <div class="ben">
+    <div><h3>More time with patients</h3><p>Clinicians review a drafted note instead of typing one from scratch after every visit.</p></div>
+    <div><h3>Cleaner claims</h3><p>Documentation gaps are flagged while the note is still open, before a payer finds them.</p></div>
+    <div><h3>Faster first visits</h3><p>Referral details are read off the PDF, so the front desk confirms instead of retyping.</p></div>
+    <div><h3>Compliance that keeps up</h3><p>Missing credentialing items and expirations surface on a daily worklist, not in a denial letter.</p></div>
+  </div>
+  <div class="aigrid">
+    <table class="aitab" aria-label="AI in each Rekun product">
+      <tr><th>Wound Care EHR</th><td>AI documentation review of each visit and the whole chart, against Medicare wound care and debridement rules</td></tr>
+      <tr><th>Hospice EHR</th><td>AI documentation review across visits, orders and consents</td></tr>
+      <tr><th>Psychiatry &amp; Therapy EHR</th><td>AI scribe: live transcription with patient consent, then a drafted note for the clinician to edit and sign</td></tr>
+      <tr><th>Referral Intake</th><td>Reads emailed and faxed referral PDFs; suggests primary and secondary ICD-10 codes from home health admission documents</td></tr>
+      <tr><th>HR &amp; Compliance</th><td>Credentialing assistant: checks each payer application, verifies NPIs against the national registry and drafts follow-up emails</td></tr>
+    </table>
+    <div class="safe">
+      <h3>How Rekun uses AI responsibly</h3>
+      <ul>
+        <li><b>AI suggests, people decide</b>Clinicians review and sign every note, staff confirm every referral and an administrator approves every credentialing application.</li>
+        <li><b>Clinical judgment stays clinical</b>The AI scribe never fills in suicide or homicide risk or diagnoses; it shows what it heard so the clinician can decide.</li>
+        <li><b>Less data, protected data</b>Chart reviews send the AI a de-identified copy: no names, record numbers, birth dates, addresses or member IDs.</li>
+        <li><b>Covered and audited</b>AI features run only under a business associate agreement with the AI provider, can be switched off by the practice, and every review is logged.</li>
+      </ul>
+    </div>
+  </div>
 </div></section>
 
 <style>
@@ -139,7 +186,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
     <h2>A shared platform, with your records kept apart</h2>
     <p>Each practice is set up as its own tenant on the Rekun platform: its own database, its own file storage and its own web address. Your administrators manage users and roles inside each app. Rekun staff reach your data only when you ask for support, and that access expires after 24 hours.</p>
     <p>Practices anywhere in the U.S. are supported. Each location carries its own state, time zone, place of service and state Medicaid ID, so payer lists and documentation rules follow the state you work in.</p>
-    <p class="callout">One platform, one release process, a separate database for every practice.</p>
+    <p class="callout">One AI-powered platform, one release process, a separate database for every practice.</p>
   </div>
   <div class="panel" style="background:var(--sky)">
     <div class="rec">
@@ -158,9 +205,9 @@ p{margin:0 0 1em}a{color:var(--navy)}
 .ints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:20px}
 .ints div{border-top:1px solid var(--rule);padding:14px 0}.ints b{color:var(--ink);display:block;font-family:Georgia,serif;font-weight:400;font-size:18px}.ints span{font-size:14px}
 @media(max-width:800px){.ints{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
 .trust div{background:var(--mint);border-radius:12px;padding:24px}
-@media(max-width:800px){.trust{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.trust{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="trust" style="background:var(--card)"><div class="wrap">
   <p class="eyebrow">Security and integrations</p>
@@ -169,6 +216,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
     <div><h3>U.S.-only hosting</h3><p>Hosted in Microsoft Azure U.S. regions, including backups, in line with Texas SB 1188's requirement that health records stay in the United States.</p></div>
     <div><h3>Access you control</h3><p>Your own administrator manages users and roles in each app. Sign-in supports passkeys and authenticator apps.</p></div>
     <div><h3>A BAA with every practice</h3><p>Rekun signs a business associate agreement with each client practice and works with HIPAA-ready partners.</p></div>
+    <div><h3>AI under contract</h3><p>AI runs only under a BAA with the AI provider, uses de-identified data for chart reviews, and every AI review is audited.</p></div>
   </div>
   <h3 style="margin-top:40px">Integrations for care and operations</h3>
   <p style="font-size:14px">Availability depends on the product and practice setup.</p>
@@ -190,7 +238,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
 @media(max-width:800px){.proof{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band"><div class="wrap proof">
-  <div><p class="eyebrow">Proven in practice</p><h2>Built for, and running in, our own Houston clinics</h2><p>The team behind Rekun operates the practices the software was made for. Every product described here is live in daily use.</p></div>
+  <div><p class="eyebrow">Proven in practice</p><h2>Built for, and running in, our own Houston clinics</h2><p>The team behind Rekun operates the practices the software was made for. Every product described here, AI included, was built for our own clinicians first.</p></div>
   <ul><li>Velox Medical Center: wound care and primary care</li><li>Velox Psychiatric: psychiatry and therapy</li><li>Velox Hospice Care: hospice</li></ul>
 </div></section>
 
@@ -206,7 +254,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
   <h2>From signed agreement to go-live in four steps</h2>
   <div class="steps">
     <div><h3>Onboarding questionnaire</h3><p>Tell us your products, entity, locations, providers, payers and current EHR in one form.</p></div>
-    <div><h3>Your tenant is built</h3><p>We create your database and address, then load your branding, NPIs, payers, fees and forms.</p></div>
+    <div><h3>Your tenant is built</h3><p>We create your database and address, load your branding, NPIs, payers, fees and forms, and switch on the AI features you choose.</p></div>
     <div><h3>Migrate and train</h3><p>Records are mapped from your current system; staff practice on demo patients.</p></div>
     <div><h3>Go live</h3><p>Demo data is cleared and clearinghouse and e-prescribing enrollment are complete.</p></div>
   </div>
@@ -299,11 +347,12 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
 <footer class="band foot" id="contact"><div class="wrap">
   <div>
     <h2>See Rekun in action</h2>
-    <p>Walk through your charting, intake or billing workflow with our team. Call, email or start the onboarding questionnaire and we will reach out.</p>
+    <p>Walk through your charting, intake or billing workflow with our team and see the AI at work on it. Call, email or start the onboarding questionnaire and we will reach out.</p>
     <a class="btn" style="background:#fff;color:#124F75;border-color:#fff" href="#onboarding">Start onboarding</a>
   </div>
   <div class="cardw">
-    <div class="logo" style="margin-bottom:14px"><img src="rekun-logo.png" alt="Rekun" width="123" height="36"><span>HEALTH SYSTEMS</span></div>
+    <div class="logo" style="margin-bottom:14px;display:flex;width:max-content"><img src="rekun-logo.png" alt="Rekun" width="123" height="36"><span>HEALTH SYSTEMS</span></div>
+    <p style="color:#124F75;font-weight:700;margin-bottom:12px">AI-powered health systems for independent practices</p>
     <p><b>Rekun Health Systems</b></p>
     <p>9722 Gaston Rd Suite #150-101<br>Katy, TX 77494</p>
     <p style="margin-top:10px">Tel <a href="tel:+12817256182">+1 (281) 725-6182</a></p>
@@ -322,12 +371,12 @@ const ENDPOINT = HOSTED ? '/api/onboarding' : '';
 const STARTED = Date.now();
 const DRAFT = 'rekun-onboard-draft-v1';
 const PRODUCTS = [
-  {c:'wehr',n:'Wound Care EHR',d:'Track photos, measurements and healing across visits.',col:'var(--mint)',b:['Charting by wound with S/O/A/P headings','eKare inSight imaging and measurements','Debridement, skin substitute and NPWT documentation']},
-  {c:'pehr',n:'Psychiatry & Therapy EHR',d:'Document medication visits, therapy and mental status exams.',col:'var(--sky)',b:['Medication management and therapy notes','Mental status exam and standard screenings','Telehealth visits through Doxy.me']},
-  {c:'hehr',n:'Hospice EHR',d:'E-prescribe from the patient chart and fax pharmacies when needed.',col:'var(--peach)',b:['DoseSpot e-prescribing from the chart','Pharmacy fax through Fax.Plus','Controlled substances are never faxed']},
+  {c:'wehr',n:'Wound Care EHR',d:'Track photos, measurements and healing across visits.',col:'var(--mint)',ai:'Documentation review checks each visit and the whole chart for gaps before you sign',b:['Charting by wound with S/O/A/P headings','eKare inSight imaging and measurements','Debridement, skin substitute and NPWT documentation']},
+  {c:'pehr',n:'Psychiatry & Therapy EHR',d:'Document medication visits, therapy and mental status exams.',col:'var(--sky)',ai:'Scribe drafts the note from the session, with patient consent, for the clinician to review',b:['Medication management and therapy notes','Mental status exam and standard screenings','Telehealth visits through Doxy.me']},
+  {c:'hehr',n:'Hospice EHR',d:'E-prescribe from the patient chart and fax pharmacies when needed.',col:'var(--peach)',ai:'Documentation review flags gaps across the chart before they become billing problems',b:['DoseSpot e-prescribing from the chart','Pharmacy fax through Fax.Plus','Controlled substances are never faxed']},
   {c:'mehr',n:'Primary Care EHR',d:'Connect SOAP notes, provider roles, claims and remittances.',col:'var(--mint)',b:['SOAP note templates','Rendering, billing and supervising provider roles','Claims and ERAs through your clearinghouse']},
-  {c:'intake',n:'Referral Intake',d:'Review email and fax referrals, check eligibility and route to care.',col:'var(--sky)',b:['Email and fax referrals in one staff queue','Eligibility checked before scheduling','One-click routing to the right EHR']},
-  {c:'hris',n:'HR & Compliance',d:'Collect signed documents, track onboarding and sync new hires to payroll.',col:'var(--peach)',b:['Paperless, e-signed new hire packets','Checklists by credential and service line','QuickBooks Online payroll and Checkr screening']}
+  {c:'intake',n:'Referral Intake',d:'Review email and fax referrals, check eligibility and route to care.',col:'var(--sky)',ai:'Reads each referral PDF and fills in patient, payer and order details for staff to confirm',b:['Email and fax referrals in one staff queue','Eligibility checked before scheduling','One-click routing to the right EHR']},
+  {c:'hris',n:'HR & Compliance',d:'Collect signed documents, track onboarding and sync new hires to payroll.',col:'var(--peach)',ai:'Credentialing assistant finds missing items, verifies NPIs and drafts payer follow-ups',b:['Paperless, e-signed new hire packets','Checklists by credential and service line','QuickBooks Online payroll and Checkr screening']}
 ];
 const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
 const TZ = ['America/New_York (Eastern)','America/Chicago (Central)','America/Denver (Mountain)','America/Phoenix (Arizona)','America/Los_Angeles (Pacific)','America/Anchorage (Alaska)','Pacific/Honolulu (Hawaii)','America/Puerto_Rico (Atlantic)'];
@@ -378,9 +427,10 @@ const SECTIONS = [
   t('display','Name shown in the apps and on printed notes',{r:1}),
   {k:'color',l:'Brand colour',t:'color'}, {k:'logo',l:'Logo',t:'radio',o:['We will email it','Use our name only']},
   {k:'hosts',t:'hosts',full:1}]},
- {id:'integrations',t:'Integrations',f:[
+ {id:'integrations',t:'Integrations and AI',f:[
   {k:'ints',l:'Services you want connected',t:'checks',full:1,o:['DoseSpot e-prescribing','Fax.Plus fax','Doxy.me telehealth','eKare inSight','QuickBooks Online','Checkr','Microsoft 365 referral mailbox']},
-  {k:'accts',l:'Accounts you already have with any of these',t:'textarea',full:1}]},
+  {k:'accts',l:'Accounts you already have with any of these',t:'textarea',full:1},
+  {k:'ai',l:'AI features to switch on',t:'checks',full:1,h:'Each one runs under a BAA with the AI provider and can be switched off later.',o:['AI documentation review (Wound Care, Hospice)','AI scribe (Psychiatry & Therapy)','AI referral reading and ICD-10 suggestions (Referral Intake)','Credentialing assistant (HR & Compliance)']}]},
  {id:'wound',p:'wehr',t:'Wound care details',f:[
   {k:'w_set',l:'Care settings',t:'checks',full:1,o:['Clinic','Home visits','Skilled nursing facility','Assisted living','Hospital outpatient']},
   {k:'w_ekare',l:'Use eKare inSight for imaging?',t:'radio',o:YN}, t('w_mac','Medicare MAC (if known)'),
@@ -427,7 +477,7 @@ let data={};
 try{data=JSON.parse(localStorage.getItem(DRAFT)||'{}')}catch(e){data={}}
 const saveDraft=()=>{try{localStorage.setItem(DRAFT,JSON.stringify(data))}catch(e){}};
 
-$('#prodGrid').innerHTML=PRODUCTS.map(p=>`<div class="prod"><span class="tag" style="background:${p.col}">${p.n}</span><h3>${p.d}</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#prodGrid').innerHTML=PRODUCTS.map(p=>`<div class="prod"><span class="tag" style="background:${p.col}">${p.n}</span><h3>${p.d}</h3><ul>${p.ai?`<li class="ai"><b>AI</b>${p.ai}</li>`:''}${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const codesFor=d=>PRODUCTS.filter(p=>(d.products||[]).includes(p.n)).map(p=>p.c);
 const visible=()=>{const c=codesFor(data);return SECTIONS.filter(s=>!s.p||c.includes(s.p))};
