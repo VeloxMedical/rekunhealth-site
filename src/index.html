@@ -122,7 +122,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
 <section class="band" id="products" style="background:var(--card)"><div class="wrap">
   <p class="eyebrow">The Rekun suite</p>
   <h2>Six products. Pick the ones your practice needs.</h2>
-  <p style="max-width:44em">Every product runs on its own, and they connect: a referral accepted in intake opens a chart in the right EHR, and a new hire in HR syncs to payroll. AI is built into the work each team does every day, marked <b style="color:var(--navy)">AI</b> below.</p>
+  <p style="max-width:44em">Every product runs on its own, and they connect: a referral accepted in intake opens a chart in the right EHR, and a new hire in HR syncs to payroll. Every product has AI built into the work its team does every day, marked <b style="color:var(--navy)">AI</b> below.</p>
   <div class="prods" id="prodGrid"></div>
 </div></section>
 
@@ -153,6 +153,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
   <div class="aigrid">
     <table class="aitab" aria-label="AI in each Rekun product">
       <tr><th>Wound Care EHR</th><td>AI documentation review of each visit and the whole chart, against Medicare wound care and debridement rules</td></tr>
+      <tr><th>Primary Care EHR</th><td>AI documentation review of each visit and the whole chart, before the note is signed</td></tr>
       <tr><th>Hospice EHR</th><td>AI documentation review across visits, orders and consents</td></tr>
       <tr><th>Psychiatry &amp; Therapy EHR</th><td>AI scribe: live transcription with patient consent, then a drafted note for the clinician to edit and sign</td></tr>
       <tr><th>Referral Intake</th><td>Reads emailed and faxed referral PDFs; suggests primary and secondary ICD-10 codes from home health admission documents</td></tr>
@@ -164,7 +165,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
         <li><b>AI suggests, people decide</b>Clinicians review and sign every note, staff confirm every referral and an administrator approves every credentialing application.</li>
         <li><b>Clinical judgment stays clinical</b>The AI scribe never fills in suicide or homicide risk or diagnoses; it shows what it heard so the clinician can decide.</li>
         <li><b>Less data, protected data</b>Chart reviews send the AI a de-identified copy: no names, record numbers, birth dates, addresses or member IDs.</li>
-        <li><b>Covered and audited</b>AI features run only under a business associate agreement with the AI provider, can be switched off by the practice, and every review is logged.</li>
+        <li><b>Covered and audited</b>AI runs under a business associate agreement with the AI provider for every practice, can be switched off by the practice, and every review is logged.</li>
       </ul>
     </div>
   </div>
@@ -374,7 +375,7 @@ const PRODUCTS = [
   {c:'wehr',n:'Wound Care EHR',d:'Track photos, measurements and healing across visits.',col:'var(--mint)',ai:'Documentation review checks each visit and the whole chart for gaps before you sign',b:['Charting by wound with S/O/A/P headings','eKare inSight imaging and measurements','Debridement, skin substitute and NPWT documentation']},
   {c:'pehr',n:'Psychiatry & Therapy EHR',d:'Document medication visits, therapy and mental status exams.',col:'var(--sky)',ai:'Scribe drafts the note from the session, with patient consent, for the clinician to review',b:['Medication management and therapy notes','Mental status exam and standard screenings','Telehealth visits through Doxy.me']},
   {c:'hehr',n:'Hospice EHR',d:'E-prescribe from the patient chart and fax pharmacies when needed.',col:'var(--peach)',ai:'Documentation review flags gaps across the chart before they become billing problems',b:['DoseSpot e-prescribing from the chart','Pharmacy fax through Fax.Plus','Controlled substances are never faxed']},
-  {c:'mehr',n:'Primary Care EHR',d:'Connect SOAP notes, provider roles, claims and remittances.',col:'var(--mint)',b:['SOAP note templates','Rendering, billing and supervising provider roles','Claims and ERAs through your clearinghouse']},
+  {c:'mehr',n:'Primary Care EHR',d:'Connect SOAP notes, provider roles, claims and remittances.',col:'var(--mint)',ai:'Documentation review checks each visit and the whole chart for gaps before you sign',b:['SOAP note templates','Rendering, billing and supervising provider roles','Claims and ERAs through your clearinghouse']},
   {c:'intake',n:'Referral Intake',d:'Review email and fax referrals, check eligibility and route to care.',col:'var(--sky)',ai:'Reads each referral PDF and fills in patient, payer and order details for staff to confirm',b:['Email and fax referrals in one staff queue','Eligibility checked before scheduling','One-click routing to the right EHR']},
   {c:'hris',n:'HR & Compliance',d:'Collect signed documents, track onboarding and sync new hires to payroll.',col:'var(--peach)',ai:'Credentialing assistant finds missing items, verifies NPIs and drafts payer follow-ups',b:['Paperless, e-signed new hire packets','Checklists by credential and service line','QuickBooks Online payroll and Checkr screening']}
 ];
@@ -430,7 +431,7 @@ const SECTIONS = [
  {id:'integrations',t:'Integrations and AI',f:[
   {k:'ints',l:'Services you want connected',t:'checks',full:1,o:['DoseSpot e-prescribing','Fax.Plus fax','Doxy.me telehealth','eKare inSight','QuickBooks Online','Checkr','Microsoft 365 referral mailbox']},
   {k:'accts',l:'Accounts you already have with any of these',t:'textarea',full:1},
-  {k:'ai',l:'AI features to switch on',t:'checks',full:1,h:'Each one runs under a BAA with the AI provider and can be switched off later.',o:['AI documentation review (Wound Care, Hospice)','AI scribe (Psychiatry & Therapy)','AI referral reading and ICD-10 suggestions (Referral Intake)','Credentialing assistant (HR & Compliance)']}]},
+  {k:'ai',l:'AI features to switch on',t:'checks',full:1,h:'Each one runs under a BAA with the AI provider and can be switched off later.',o:['AI documentation review (Wound Care, Primary Care, Hospice)','AI scribe (Psychiatry & Therapy)','AI referral reading and ICD-10 suggestions (Referral Intake)','Credentialing assistant (HR & Compliance)']}]},
  {id:'wound',p:'wehr',t:'Wound care details',f:[
   {k:'w_set',l:'Care settings',t:'checks',full:1,o:['Clinic','Home visits','Skilled nursing facility','Assisted living','Hospital outpatient']},
   {k:'w_ekare',l:'Use eKare inSight for imaging?',t:'radio',o:YN}, t('w_mac','Medicare MAC (if known)'),
