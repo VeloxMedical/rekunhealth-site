@@ -24,7 +24,7 @@ test('valid questionnaire builds a tenant record with hostnames', () => {
   const v = validate(good());
   assert.equal(v.ok, true);
   assert.deepEqual(v.build.products, ['wehr', 'intake']);
-  assert.deepEqual(v.build.hosts, ['sample-wound-wehr.rekunhealth.com', 'sample-wound-intake.rekunhealth.com']);
+  assert.deepEqual(v.build.hosts, ['sample-wound-wound.rekunhealth.com', 'sample-wound-intake.rekunhealth.com']);
   assert.equal(v.build.practice.time_zone, 'America/Denver');
   assert.equal(v.build.locations[0].place_of_service, '11');
 });
@@ -51,7 +51,7 @@ test('hospice requires a CCN; unknown products are dropped', () => {
 });
 
 test('reserved and badly formed short names are refused', () => {
-  for (const slug of ['velox', 'www', 'A_B', '-bad', 'x']) {
+  for (const slug of ['velox', 'www', 'A_B', '-bad', 'x', '1clinic']) {
     const a = good(); a.slug = slug;
     assert.equal(validate(a).ok, false, slug);
   }

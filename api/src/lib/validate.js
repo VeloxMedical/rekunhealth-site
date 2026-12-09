@@ -2,6 +2,7 @@
 // Server-side checks for the practice onboarding questionnaire.
 // The browser checks the same things, but the server never trusts it.
 
+const HOSTCODE = { wehr: 'wound', mehr: 'primary', pehr: 'psych', hehr: 'hospice', intake: 'intake', hris: 'hris' };
 const PRODUCTS = {
   'Wound Care EHR': 'wehr',
   'Psychiatry & Therapy EHR': 'pehr',
@@ -11,7 +12,7 @@ const PRODUCTS = {
   'HR & Compliance': 'hris',
 };
 const STATES = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
-const SLUG = /^[a-z0-9][a-z0-9-]{1,22}[a-z0-9]$/;
+const SLUG = /^[a-z][a-z0-9-]{1,22}[a-z0-9]$/; // must match new-practice.sh (starts with a letter)
 const EIN = /^\d{2}-?\d{7}$/;
 const NPI = /^\d{10}$/;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
@@ -97,7 +98,7 @@ function validate(raw) {
       ein: a.ein, group_npi: a.npi,
     },
     products: codes,
-    hosts: codes.map((c) => `${a.slug}-${c}.rekunhealth.com`),
+    hosts: codes.map((c) => `${a.slug}-${HOSTCODE[c]}.rekunhealth.com`),
     locations: locs.map((l) => ({ name: l.name, state: l.state, time_zone: String(l.tz).split(' ')[0], place_of_service: l.pos ? String(l.pos).slice(0, 2) : null, medicaid_id: l.mcd || null })),
     admin: { name: a.ad_name, email: a.ad_email },
   };

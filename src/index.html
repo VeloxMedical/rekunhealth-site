@@ -198,7 +198,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
     <div class="rec">
       <div class="hd">What your tenant gets</div>
       <div class="rw"><b>01</b><span>A dedicated practice database and file container</span></div>
-      <div class="rw"><b>02</b><span>Your address, e.g. <code>yourpractice-wehr.rekunhealth.com</code></span></div>
+      <div class="rw"><b>02</b><span>Your address, e.g. <code>yourpractice-wound.rekunhealth.com</code></span></div>
       <div class="rw"><b>03</b><span>Your name and logo on the apps and printed notes</span></div>
       <div class="rw"><b>04</b><span>Your providers, payers, fee schedule and forms</span></div>
       <div class="rw"><b>05</b><span>Changes tested on staging before they reach you</span></div>
@@ -330,7 +330,7 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
 .subs{display:grid;gap:18px;margin-top:20px}
 .sub{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px}
 .sub dl{display:grid;grid-template-columns:12em minmax(0,1fr);gap:6px 16px;margin:12px 0}.sub dt{font-weight:700;color:var(--ink);font-size:14px}.sub dd{margin:0;font-size:14px;overflow-wrap:anywhere}
-.sub pre{background:var(--bg);border-radius:8px;padding:12px;font-size:12px;max-height:280px}
+.sub pre{background:var(--bg);border-radius:8px;padding:12px;font-size:12px;max-height:340px;overflow:auto;white-space:pre}
 @media(max-width:600px){.sub dl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="submissions" class="view band" hidden><div class="wrap">
@@ -429,7 +429,7 @@ const SECTIONS = [
   t('pts','Active patients (approx.)',{t:'number'}), {k:'hist',l:'History to bring over',t:'select',o:['None, start fresh','1 year','2 to 3 years','5 years or more','All of it']},
   {k:'docs',l:'Scanned documents or images to move?',t:'radio',o:YN}]},
  {id:'tenant',t:'Your tenant and branding',h:'Your short name becomes your web address for each product.',f:[
-  t('slug','Practice short name',{r:1,h:'Lowercase letters, numbers and hyphens, 3 to 24 characters',pat:'^[a-z0-9][a-z0-9-]{1,22}[a-z0-9]$'}),
+  t('slug','Practice short name',{r:1,h:'Starts with a letter; lowercase letters, numbers and hyphens, 3 to 24 characters',pat:'^[a-z][a-z0-9-]{1,22}[a-z0-9]$'}),
   t('display','Name shown in the apps and on printed notes',{r:1}),
   {k:'color',l:'Brand colour',t:'color'}, {k:'logo',l:'Logo',t:'radio',o:['We will email it','Use our name only']},
   {k:'hosts',t:'hosts',full:1}]},
@@ -485,11 +485,12 @@ const saveDraft=()=>{try{localStorage.setItem(DRAFT,JSON.stringify(data))}catch(
 
 $('#prodGrid').innerHTML=PRODUCTS.map(p=>`<div class="prod"><span class="tag" style="background:${p.col}">${p.n}</span><h3>${p.d}</h3><ul>${p.ai?`<li class="ai"><b>AI</b>${p.ai}</li>`:''}${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
+const HOSTCODE={wehr:'wound',mehr:'primary',pehr:'psych',hehr:'hospice',intake:'intake',hris:'hris'};
 const codesFor=d=>PRODUCTS.filter(p=>(d.products||[]).includes(p.n)).map(p=>p.c);
 const visible=()=>{const c=codesFor(data);return SECTIONS.filter(s=>!s.p||c.includes(s.p))};
 const get=(path)=>path.split('.').reduce((o,k)=>o==null?o:o[k],data);
 const set=(path,v)=>{const ks=path.split('.');let o=data;ks.slice(0,-1).forEach((k,i)=>{if(o[k]==null)o[k]=/^\d+$/.test(ks[i+1])?[]:{};o=o[k]});o[ks.at(-1)]=v};
-const hostsHtml=()=>{const s=(data.slug||'').trim();const c=codesFor(data);if(!c.length)return '<small>Select products above to see your addresses.</small>';return '<span class="lbl">Your addresses</span><div class="hosts">'+c.map(x=>esc((s||'yourpractice')+'-'+x+'.rekunhealth.com')).join('<br>')+'</div>'};
+const hostsHtml=()=>{const s=(data.slug||'').trim();const c=codesFor(data);if(!c.length)return '<small>Select products above to see your addresses.</small>';return '<span class="lbl">Your addresses</span><div class="hosts">'+c.map(x=>esc((s||'yourpractice')+'-'+HOSTCODE[x]+'.rekunhealth.com')).join('<br>')+'</div>'};
 
 function field(f,path,req){
   const v=get(path), id='f_'+path.replace(/\./g,'_'), r=f.r?'<span class="req" aria-hidden="true"> *</span>':'';
@@ -560,12 +561,29 @@ form.addEventListener('submit',async e=>{
 });
 $('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(lastPayload||{answers:data},null,2));$('#copyMsg').textContent=lastSaved?'Copied a copy of your answers for your records.':'Copied. Paste into an email to info@rekunhealth.com.'}catch(e){$('#copyMsg').textContent='Copy was blocked by the browser.'}});
 
+// Products already on the multi-practice platform, with the repo and app name new-practice.sh uses.
+const PLATFORM={wehr:{repo:'velox-wound-ehr',app:'Rekun Wound Care'}};
+function intakeFor(a,code){
+  const name=String(a.display||a.legal||'').slice(0,120);
+  return {slug:a.slug,name,state:a.state,timeZone:String(a.tz||'').split(' ')[0],status:'pilot',
+    settings:{app_name:PLATFORM[code].app,short_name:String(a.display||a.legal||'').slice(0,60),oa_transport:'none'}};
+}
+function setupCmd(a,code,env){
+  const f='~/intake/'+a.slug+'-'+HOSTCODE[code]+'.json';
+  return `cd ~/${PLATFORM[code].repo} && git pull && mkdir -p ~/intake && cat > ${f} <<'EOF'\n${JSON.stringify(intakeFor(a,code),null,2)}\nEOF\n./scripts/new-practice.sh ${env} ${f}`;
+}
+function setupHtml(a,i){
+  const codes=codesFor(a); if(!codes.length||!/^[a-z][a-z0-9-]{1,30}$/.test(a.slug||''))return '<p style="font-size:14px">No setup file: short name missing or not valid for the setup script.</p>';
+  return codes.map(c=>{const p=PRODUCTS.find(x=>x.c===c);
+    if(!PLATFORM[c])return `<p style="font-size:14px;margin:8px 0"><b style="color:var(--ink)">${esc(p.n)}</b>: not on the multi-practice platform yet; set up when it is.</p>`;
+    return `<div style="margin:10px 0"><p style="margin:0 0 6px;font-size:14px"><b style="color:var(--ink)">${esc(p.n)}</b> → ${esc(a.slug+'-'+HOSTCODE[c]+'.rekunhealth.com')}. Paste in Azure Cloud Shell:</p><pre>${esc(setupCmd(a,c,'production'))}</pre><button class="link" type="button" data-cmd="${i}|${c}|production">Copy production command</button><button class="link" type="button" data-cmd="${i}|${c}|staging">Copy staging command (trial run)</button></div>`}).join('');
+}
 function showSubs(list){
   const box=$('#subList');
   if(!list.length){box.innerHTML='<p>No submissions yet.</p>';return}
   const rows=list.slice().sort((a,b)=>String(b.submitted_at).localeCompare(String(a.submitted_at)));
-    box.innerHTML=rows.map((s,i)=>{const a=s.answers||{},b=s.build||{};const dl=[['Submitted',String(s.submitted_at||'').slice(0,10)],['Legal name',a.legal],['Short name',a.slug],['State / time zone',(a.state||'')+' · '+(a.tz||'')],['Products',(b.products||[]).join(', ')],['Hostnames',(b.hosts||[]).join(', ')],['Group NPI',a.npi],['Locations',(a.locations||[]).length],['Providers',(a.providers||[]).length],['Primary contact',[a.pc_name,a.pc_email,a.pc_phone].filter(Boolean).join(' · ')],['Administrator',[a.ad_name,a.ad_email].filter(Boolean).join(' · ')],['BAA signer',[a.baa_name,a.baa_title,a.baa_email].filter(Boolean).join(' · ')],['Current EHR',a.ehr],['Clearinghouse',a.prefch]];return `<article class="sub"><h3>${esc(a.display||a.legal||'Practice')}</h3><p style="margin:0;font-size:14px">${esc(s.ref)} · ${esc(s.status)}</p><dl>${dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><details><summary>Full answers (JSON)</summary><button class="link" type="button" data-copy="${i}">Copy JSON</button><pre>${esc(JSON.stringify(s,null,2))}</pre></details></article>`}).join('');
-    box.onclick=async e=>{const i=e.target.dataset.copy;if(i==null)return;try{await navigator.clipboard.writeText(JSON.stringify(rows[+i],null,2));e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked'}};
+    box.innerHTML=rows.map((s,i)=>{const a=s.answers||{},b=s.build||{};const dl=[['Submitted',String(s.submitted_at||'').slice(0,10)],['Legal name',a.legal],['Short name',a.slug],['State / time zone',(a.state||'')+' · '+(a.tz||'')],['Products',codesFor(a).map(c=>PRODUCTS.find(x=>x.c===c).n).join(', ')],['Addresses',codesFor(a).map(c=>a.slug+'-'+HOSTCODE[c]+'.rekunhealth.com').join(', ')],['Group NPI',a.npi],['Locations',(a.locations||[]).length],['Providers',(a.providers||[]).length],['Primary contact',[a.pc_name,a.pc_email,a.pc_phone].filter(Boolean).join(' · ')],['Administrator',[a.ad_name,a.ad_email].filter(Boolean).join(' · ')],['BAA signer',[a.baa_name,a.baa_title,a.baa_email].filter(Boolean).join(' · ')],['Current EHR',a.ehr],['Clearinghouse',a.prefch]];return `<article class="sub"><h3>${esc(a.display||a.legal||'Practice')}</h3><p style="margin:0;font-size:14px">${esc(s.ref)} · ${esc(s.status)}</p><dl>${dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><details open><summary>Set up this practice</summary>${setupHtml(a,i)}<p style="font-size:13px">The script creates the database and file storage, registers the practice, prints the DNS records to add in cPanel Zone Editor, and ends with the setup link and one-time token for the practice's first administrator.</p></details><details><summary>Full answers (JSON)</summary><button class="link" type="button" data-copy="${i}">Copy JSON</button><pre>${esc(JSON.stringify(s,null,2))}</pre></details></article>`}).join('');
+    box.onclick=async e=>{const cmd=e.target.dataset.cmd;if(cmd){const[ix,c,env]=cmd.split('|');try{await navigator.clipboard.writeText(setupCmd(rows[+ix].answers||{},c,env));e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked'}return}const i=e.target.dataset.copy;if(i==null)return;try{await navigator.clipboard.writeText(JSON.stringify(rows[+i],null,2));e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked'}};
 }
 async function loadSubs(){
   const box=$('#subList');
