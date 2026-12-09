@@ -51,6 +51,11 @@ p{margin:0 0 1em}a{color:var(--navy)}
 <main id="home" class="view">
 
 <style>
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(hero-bg.webp) right center/cover no-repeat;opacity:.22}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 45%,color-mix(in srgb,var(--bg) 35%,transparent) 100%)}
+:root[data-theme=dark] .hero::before{opacity:.12}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero::before{opacity:.12}}
+@media(max-width:860px){.hero::before{background-position:70% center;opacity:.16}.hero::after{background:color-mix(in srgb,var(--bg) 55%,transparent)}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero p.lead{font-size:19px;max-width:34em}
 .aitag{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:15px;background:var(--sky);border-radius:30px;padding:8px 16px 8px 12px;margin:0 0 18px}
