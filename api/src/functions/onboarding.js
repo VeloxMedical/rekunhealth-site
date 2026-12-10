@@ -26,7 +26,8 @@ app.http('onboarding', {
   },
 });
 
-const teamDeps = { getTeam: store.getTeam, saveTeam: store.saveTeam, audit: store.audit, auditList: store.auditList, list: store.list };
+const teamDeps = { getTeam: store.getTeam, saveTeam: store.saveTeam, audit: store.audit, auditList: store.auditList, list: store.list,
+  getDirectory: store.getDirectory, saveDirectory: store.saveDirectory };
 const reply = (r) => ({ status: r.status, headers: JSON_HEADERS, jsonBody: r.body });
 
 app.http('me', {
@@ -64,6 +65,30 @@ app.http('submissions', {
     } catch (e) {
       ctx.error(`submissions failed: ${e.message}`);
       return { status: 500, headers: JSON_HEADERS, jsonBody: { error: 'Could not load submissions.' } };
+    }
+  },
+});
+
+app.http('practice', {
+  methods: ['GET'], authLevel: 'anonymous', route: 'practice/{code}',
+  handler: async (req, ctx) => {
+    try { return reply(await h.practice({ code: req.params.code, ip: clientIp(req) }, teamDeps)); } catch (e) {
+      ctx.error(`practice lookup failed: ${e.message}`); return reply({ status: 500, body: { error: 'Could not look up that practice. Please try again.' } });
+    }
+  },
+});
+
+app.http('directory', {
+  methods: ['GET', 'POST'], authLevel: 'anonymous', route: 'directory', // sign-in required by staticwebapp.config.json; admins checked here
+  handler: async (req, ctx) => {
+    try {
+      const r = req.method === 'GET'
+        ? await h.directoryList({ headers: req.headers }, teamDeps)
+        : await h.directoryChange({ headers: req.headers, text: await req.text() }, teamDeps);
+      if (req.method === 'POST' && r.status === 200) ctx.log('directory changed');
+      return reply(r);
+    } catch (e) {
+      ctx.error(`directory failed: ${e.message}`); return reply({ status: 500, body: { error: 'Could not update the directory.' } });
     }
   },
 });

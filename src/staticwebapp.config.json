@@ -19,6 +19,12 @@
       ]
     },
     {
+      "route": "/api/directory",
+      "allowedRoles": [
+        "authenticated"
+      ]
+    },
+    {
       "route": "/.auth/login/github",
       "statusCode": 404
     },

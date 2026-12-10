@@ -3,6 +3,7 @@
 const crypto = require('node:crypto');
 const { validate } = require('./validate');
 const team = require('./team');
+const directory = require('./directory');
 
 const MAX_BODY = 200 * 1024;
 const MIN_FILL_MS = 8000;           // faster than this is a bot
@@ -101,4 +102,52 @@ async function teamChange({ headers, text }, deps) {
   return { status: 200, body: { ok: true, members: r.members } };
 }
 
-module.exports = { submit, submissions, me, teamList, teamChange, makeRef, roles, limited, _hits: hits };
+// Providers page: practice code lookups, 20 per IP per minute (best effort, per instance), so codes can't be guessed in bulk.
+const LOOKUP_WINDOW_MS = 60 * 1000;
+const lookups = new Map();
+function lookupLimited(ip, now = Date.now()) {
+  const list = (lookups.get(ip) || []).filter((t) => now - t < LOOKUP_WINDOW_MS);
+  list.push(now);
+  lookups.set(ip, list);
+  if (lookups.size > 5000) lookups.clear();
+  return list.length > 20;
+}
+const practicesOf = (d) => (d.practices === null ? directory.DEFAULT_PRACTICES : d.practices);
+
+/** Public: a practice code -> the practice name and its product tiles (no other details). */
+async function practice({ code, ip, now = Date.now() }, deps) {
+  if (lookupLimited(ip || 'unknown', now)) return { status: 429, body: { error: 'Too many tries. Wait a minute and try again.' } };
+  if (!directory.CODE.test(directory.normCode(code))) return { status: 404, body: { error: "We don't recognise that practice code. Check it with your practice administrator." } };
+  const p = directory.lookup(practicesOf(await deps.getDirectory()), code);
+  if (!p) return { status: 404, body: { error: "We don't recognise that practice code. Check it with your practice administrator." } };
+  return { status: 200, body: p };
+}
+
+async function directoryList({ headers }, deps) {
+  const a = await access(headers, deps);
+  if (!a.who) return { status: 401, body: { error: 'Sign in first.' } };
+  if (a.role !== 'admin') return { status: 403, body: { error: 'Admins only.' } };
+  const d = await deps.getDirectory();
+  return { status: 200, body: { practices: practicesOf(d), saved: d.practices !== null, products: directory.PRODUCTS } };
+}
+
+async function directoryChange({ headers, text }, deps) {
+  if (headers.get('x-requested-with') !== 'rekun') return { status: 400, body: { error: 'Bad request.' } };
+  const a = await access(headers, deps);
+  if (!a.who) return { status: 401, body: { error: 'Sign in first.' } };
+  if (a.role !== 'admin') return { status: 403, body: { error: 'Admins only.' } };
+  let body;
+  try { body = JSON.parse(text || '{}'); } catch { return { status: 400, body: { error: 'Bad request.' } }; }
+  const d = await deps.getDirectory();
+  const now = new Date();
+  const r = directory.applyChange(practicesOf(d), body, a.who.email, now);
+  if (r.error) return { status: 400, body: { error: r.error } };
+  try { await deps.saveDirectory(r.practices, d.etag); } catch (e) {
+    if (e.conflict) return { status: 409, body: { error: 'Someone else changed the directory at the same time. Reload and try again.' } };
+    throw e;
+  }
+  await deps.audit({ at: now.toISOString(), by: a.who.email, ...r.change });
+  return { status: 200, body: { ok: true, practices: r.practices } };
+}
+
+module.exports = { submit, submissions, me, teamList, teamChange, practice, directoryList, directoryChange, makeRef, roles, limited, _hits: hits, _lookups: lookups };

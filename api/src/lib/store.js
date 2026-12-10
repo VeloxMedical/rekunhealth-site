@@ -107,4 +107,34 @@ async function auditList(limit = 30) {
   return out;
 }
 
-module.exports = { save, list, getTeam, saveTeam, audit, auditList };
+/** The practice directory (Providers page) and its ETag; null practices when none saved yet (defaults apply). */
+async function getDirectory() {
+  const c = await teamContainer();
+  const b = c.getBlobClient('directory.json');
+  try {
+    const props = await b.getProperties();
+    const buf = await b.downloadToBuffer(0, undefined, { conditions: { ifMatch: props.etag } });
+    const j = JSON.parse(buf.toString('utf8'));
+    return { practices: Array.isArray(j.practices) ? j.practices : [], etag: props.etag };
+  } catch (e) {
+    if (e.statusCode === 404) return { practices: null, etag: null };
+    throw e;
+  }
+}
+
+/** Saves the directory only if nobody else changed it since it was read. */
+async function saveDirectory(practices, etag) {
+  const c = await teamContainer();
+  const body = JSON.stringify({ practices }, null, 2);
+  try {
+    await c.getBlockBlobClient('directory.json').upload(body, Buffer.byteLength(body), {
+      blobHTTPHeaders: { blobContentType: 'application/json' },
+      conditions: etag ? { ifMatch: etag } : { ifNoneMatch: '*' },
+    });
+  } catch (e) {
+    if (e.statusCode === 412 || e.statusCode === 409) { const err = new Error('changed'); err.conflict = true; throw err; }
+    throw e;
+  }
+}
+
+module.exports = { save, list, getTeam, saveTeam, audit, auditList, getDirectory, saveDirectory };

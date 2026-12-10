@@ -43,7 +43,7 @@ p{margin:0 0 1em}a{color:var(--navy)}
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Rekun Health Systems home"><img src="rekun-logo.png" alt="Rekun" width="123" height="36"><span>HEALTH SYSTEMS</span></a>
   <nav class="nav">
-    <a href="#products">Products</a><a href="#ai">AI</a><a href="#platform">Platform</a><a href="#trust">Security</a><a href="#getting-started">Getting started</a><a href="#contact">Contact</a><a href="#submissions">Rekun Staff</a>
+    <a href="#products">Products</a><a href="#ai">AI</a><a href="#platform">Platform</a><a href="#trust">Security</a><a href="#getting-started">Getting started</a><a href="#contact">Contact</a><a href="#providers">Providers</a><a href="#submissions">Rekun Staff</a>
     <a class="btn" href="#onboarding">Start onboarding</a>
   </nav>
 </div></header>
@@ -341,6 +341,38 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
 .sub pre{background:var(--bg);border-radius:8px;padding:12px;font-size:12px;max-height:340px;overflow:auto;white-space:pre}
 @media(max-width:600px){.sub dl{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.pv{max-width:980px}
+.pcode{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px;margin:18px 0 8px;box-shadow:8px 8px 0 var(--shadow)}
+.pcode[hidden]{display:none}.pcode .f{flex:1 1 240px}.pcode input{text-transform:lowercase;font-size:18px;letter-spacing:.02em}
+.pmsg{min-height:1.5em;font-size:15px;margin:10px 0 0}.pmsg.bad{color:var(--bad)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+.phead h2{margin:0}.phead button{background:none;border:0;color:var(--navy);text-decoration:underline;font:15px Arial,sans-serif;cursor:pointer;padding:6px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px;text-decoration:none;color:var(--body);box-shadow:6px 6px 0 var(--shadow);transition:transform .12s,box-shadow .12s}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--shadow)}
+.tile .ic{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 16px Arial,sans-serif;color:var(--ink)}
+.tile b{font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--ink)}
+.tile small{font-size:13px;word-break:break-all}.tile .go{margin-top:auto;font-weight:700;color:var(--navy);font-size:14px}
+.ic.wound{background:var(--peach)}.ic.primary{background:var(--sky)}.ic.psych{background:var(--mint)}.ic.hospice{background:var(--peach)}.ic.intake{background:var(--sky)}.ic.hris{background:var(--mint)}
+.pnote{font-size:14px;margin-top:22px}
+</style>
+<section id="providers" class="view band" hidden><div class="wrap pv">
+  <p class="eyebrow">Providers</p>
+  <h1>Sign in to your practice's systems</h1>
+  <p>Enter your practice code to see every Rekun system your practice uses. Each one opens its own secure sign-in page.</p>
+  <form id="pForm" class="pcode" novalidate>
+    <label class="f"><span class="lbl">Practice code</span><input type="text" id="pCode" placeholder="e.g. velox" autocomplete="organization" autocapitalize="none" spellcheck="false" maxlength="31" required></label>
+    <button class="btn" type="submit">Show my systems</button>
+  </form>
+  <p class="pmsg" id="pMsg" role="status" aria-live="polite"></p>
+  <div id="pResult" hidden>
+    <div class="phead"><h2 id="pName"></h2><button type="button" id="pForget">Use a different practice code</button></div>
+    <div class="tiles" id="pTiles"></div>
+  </div>
+  <p class="pnote">Don't know your practice code? Ask your practice administrator, or call Rekun Health Systems at <a href="tel:+12817256182">+1 (281) 725-6182</a>. Patients: use the link your provider gave you.</p>
+</div></section>
+
 <section id="submissions" class="view band" hidden><div class="wrap">
   <p class="eyebrow">Rekun staff</p>
   <h1>Onboarding submissions</h1>
@@ -357,6 +389,21 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
     <p class="msg" id="teamMsg" role="status"></p>
     <table class="ttab stack"><thead><tr><th>Person</th><th>Access</th><th>Added</th><th></th></tr></thead><tbody id="teamRows"></tbody></table>
     <details style="margin-top:14px"><summary>Recent changes</summary><ul id="teamLog" class="tlog"></ul></details>
+  </section>
+  <section id="dirBox" class="team" hidden aria-labelledby="dirH">
+    <h2 id="dirH" style="font-size:26px">Practice directory</h2>
+    <p style="font-size:14px;margin-bottom:14px">What staff see on the <a href="#providers">Providers</a> page after entering their practice code. Each address must be https:// on rekunhealth.com or the practice's own domain. Saving a code that exists replaces it.</p>
+    <form id="dirForm" novalidate>
+      <div class="tadd" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)">
+        <label class="f"><span class="lbl">Practice code</span><input type="text" id="dCode" placeholder="acme" autocomplete="off" autocapitalize="none" maxlength="31"></label>
+        <label class="f"><span class="lbl">Practice name</span><input type="text" id="dName" placeholder="Acme Behavioral Health" maxlength="120"></label>
+      </div>
+      <div id="dApps" class="tadd" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:10px"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px"><input type="checkbox" id="dActive" checked> Listed (untick to hide it without deleting)</label>
+      <button class="btn" type="submit">Save practice</button>
+    </form>
+    <p class="msg" id="dirMsg" role="status"></p>
+    <table class="ttab stack"><thead><tr><th>Code</th><th>Practice</th><th>Products</th><th></th></tr></thead><tbody id="dirRows"></tbody></table>
   </section>
   <div class="subs" id="subList"><p>Loading…</p></div>
 </div></section>
@@ -387,7 +434,7 @@ textarea{min-height:84px;resize:vertical}input[type=color]{width:64px;height:44p
     <p>Email <a href="mailto:info@rekunhealth.com">info@rekunhealth.com</a></p>
     <p>www.rekunhealth.com</p>
   </div>
-  <div class="legal"><span>© 2026 Rekun Health Systems. Product availability depends on practice setup.</span><a href="#submissions">Rekun Staff</a></div>
+  <div class="legal"><span>© 2026 Rekun Health Systems. Product availability depends on practice setup.</span><span><a href="#providers">Providers</a> · <a href="#submissions">Rekun Staff</a></span></div>
 </div></footer>
 
 <script>
@@ -643,10 +690,10 @@ async function loadSubs(){
     let me=null;
     try{const r=await fetch('/api/me',{headers:{Accept:'application/json'}});if(r.ok&&!r.redirected)me=await r.json()}catch(err){}
     const bar=$('#whoBar');
-    if(!me){bar.hidden=true;$('#teamBox').hidden=true;box.innerHTML=`<p>Rekun staff only. <a href="${login}">Sign in with your Microsoft account</a>.</p>`;return}
+    if(!me){bar.hidden=true;$('#teamBox').hidden=true;$('#dirBox').hidden=true;box.innerHTML=`<p>Rekun staff only. <a href="${login}">Sign in with your Microsoft account</a>.</p>`;return}
     bar.hidden=false;bar.innerHTML=`<span>Signed in as <b>${esc(me.email)}</b>${me.role?` · ${me.role==='admin'?'Admin':'Staff'}`:''}</span><a href="${logout}">Sign out</a>`;
     if(!me.role){$('#teamBox').hidden=true;box.innerHTML=`<p>This account is not on the Rekun staff list. Ask a Rekun admin to add <b>${esc(me.email)}</b> on the Team panel, then reload this page. Signed in with the wrong account? <a href="${logout}">Sign out</a> and sign in again.</p>`;return}
-    if(me.role==='admin'){ME=me.email;$('#teamBox').hidden=false;loadTeam()}else $('#teamBox').hidden=true;
+    if(me.role==='admin'){ME=me.email;$('#teamBox').hidden=false;loadTeam();$('#dirBox').hidden=false;loadDir()}else{$('#teamBox').hidden=true;$('#dirBox').hidden=true}
     try{
       const r=await fetch('/api/submissions',{headers:{Accept:'application/json'}});
       if(r.status===401||r.status===403||r.redirected){box.innerHTML='<p>Rekun staff only. <a href="/.auth/login/aad?post_login_redirect_uri=/%23submissions">Sign in with your Microsoft account</a>.</p>';return}
@@ -662,12 +709,74 @@ async function loadSubs(){
   }catch(err){box.innerHTML='<p>Submissions are visible to Rekun staff only.</p>'}
 }
 
-const VIEWS=['onboarding','thanks','submissions'];
+// ---- Providers page: practice code -> product tiles (the API returns only the practice name and its product links)
+const PDESC={wound:'Wound assessments, measurements, photos and billing',primary:'Primary care visits, SOAP notes and billing',psych:'Psychiatry and therapy notes, e-prescribing and billing',hospice:'Hospice care plans, IDG, visits and billing',intake:'Referrals, intake and eligibility',hris:'Staff onboarding, credentials and payroll'};
+const PICON={wound:'W',primary:'M',psych:'P',hospice:'H',intake:'R',hris:'HR'};
+const PKEY='rekun.practiceCode';
+const pStore={get(){try{return localStorage.getItem(PKEY)||''}catch(e){return ''}},set(v){try{v?localStorage.setItem(PKEY,v):localStorage.removeItem(PKEY)}catch(e){}}};
+function showPractice(p){
+  $('#pName').textContent=p.name;
+  $('#pTiles').innerHTML=p.apps.length?p.apps.map(a=>{let host='';try{host=new URL(a.url).host}catch(e){}
+    return `<a class="tile" href="${esc(a.url)}" rel="noopener"><span class="ic ${esc(a.product)}" aria-hidden="true">${esc(PICON[a.product]||'')}</span><b>${esc(a.label)}</b><span>${esc(PDESC[a.product]||'')}</span><small>${esc(host)}</small><span class="go">Open →</span></a>`}).join(''):'<p>No systems are listed for this practice yet.</p>';
+  $('#pResult').hidden=false;$('#pForm').hidden=true;
+}
+async function findPractice(code,quiet){
+  const msg=$('#pMsg');msg.className='pmsg';
+  code=String(code||'').trim().toLowerCase();
+  if(!/^[a-z][a-z0-9-]{1,30}$/.test(code)){if(!quiet){msg.className='pmsg bad';msg.textContent='Enter your practice code (letters, numbers and hyphens).'}return}
+  if(!HOSTED){msg.textContent='Practice lookup works on www.rekunhealth.com.';return}
+  msg.textContent='Looking up your practice…';
+  try{
+    const r=await fetch('/api/practice/'+encodeURIComponent(code),{headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
+    if(!r.ok){pStore.set('');$('#pResult').hidden=true;$('#pForm').hidden=false;msg.className='pmsg bad';msg.textContent=j.error||'Could not look up that practice.';return}
+    pStore.set(code);msg.textContent='';showPractice(j);
+  }catch(err){msg.className='pmsg bad';msg.textContent='Could not reach Rekun. Check your connection and try again.'}
+}
+$('#pForm').addEventListener('submit',e=>{e.preventDefault();findPractice($('#pCode').value)});
+$('#pForget').addEventListener('click',()=>{pStore.set('');$('#pResult').hidden=true;$('#pForm').hidden=false;$('#pCode').value='';$('#pMsg').textContent='';$('#pCode').focus()});
+function loadProviders(){const q=new URLSearchParams(location.search).get('practice');const c=q||pStore.get();if(c&&$('#pResult').hidden){$('#pCode').value=c;findPractice(c,true)}else if(!c)setTimeout(()=>$('#pCode').focus(),0)}
+
+// ---- Staff page: practice directory (admins)
+let DIR={practices:[],products:{}};
+async function dirPost(body){
+  const r=await fetch('/api/directory',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'rekun',Accept:'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Could not update the directory.');return j;
+}
+function dirFill(p){
+  $('#dCode').value=p?p.code:'';$('#dName').value=p?p.name:'';$('#dActive').checked=!p||p.active!==false;
+  $('#dApps').innerHTML=Object.entries(DIR.products).map(([k,label])=>{const a=p&&(p.apps||[]).find(x=>x.product===k);
+    return `<label class="f"><span class="lbl">${esc(label)}</span><input type="text" data-prod="${esc(k)}" value="${esc(a?a.url:'')}" placeholder="https://acme-${esc(k)}.rekunhealth.com" autocomplete="off"></label>`}).join('');
+}
+async function loadDir(){
+  const msg=$('#dirMsg');
+  try{
+    const r=await fetch('/api/directory',{headers:{Accept:'application/json'}});const j=await r.json();
+    if(!r.ok){msg.textContent=j.error||'Could not load the directory.';return}
+    DIR=j;if(!$('#dApps').children.length)dirFill(null);
+    $('#dirRows').innerHTML=(j.practices||[]).map(p=>`<tr><td><b>${esc(p.code)}</b>${p.active===false?' <small>hidden</small>':''}</td><td>${esc(p.name)}</td><td>${(p.apps||[]).map(a=>esc(j.products[a.product]||a.product)).join(', ')}</td><td><button class="link" type="button" data-dedit="${esc(p.code)}">Edit</button> <button class="link" type="button" data-ddel="${esc(p.code)}">${dirArmed===p.code?'Confirm remove':'Remove'}</button></td></tr>`).join('')+(j.saved?'':'<tr><td colspan="4"><small>Built-in list (not saved yet). Saving any practice keeps these.</small></td></tr>');
+  }catch(err){msg.textContent='Could not load the directory.'}
+}
+let dirArmed='';
+$('#dirForm').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('#dirMsg');
+  const apps=[...document.querySelectorAll('#dApps input')].map(i=>({product:i.dataset.prod,url:i.value.trim()})).filter(a=>a.url);
+  msg.textContent='Saving…';
+  try{const code=$('#dCode').value.trim().toLowerCase();await dirPost({action:'save',code,name:$('#dName').value.trim(),active:$('#dActive').checked,apps});msg.textContent=`Saved. Staff can enter "${code}" on the Providers page.`;dirFill(null);loadDir()}catch(err){msg.textContent=err.message}
+});
+$('#dirRows').addEventListener('click',async e=>{
+  const d=e.target.dataset,msg=$('#dirMsg');
+  if(d.dedit){dirFill((DIR.practices||[]).find(p=>p.code===d.dedit));$('#dCode').focus();return}
+  if(d.ddel){if(dirArmed!==d.ddel){dirArmed=d.ddel;loadDir();setTimeout(()=>{if(dirArmed===d.ddel){dirArmed='';loadDir()}},5000);return}
+    dirArmed='';msg.textContent='Removing…';try{await dirPost({action:'remove',code:d.ddel});msg.textContent=`${d.ddel} removed from the directory.`;loadDir()}catch(err){msg.textContent=err.message}}
+});
+
+const VIEWS=['onboarding','thanks','submissions','providers'];
 function route(){
   const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==v);
   if(v==='onboarding'){if(!$('#secs').children.length)render();window.scrollTo(0,0)}
   else if(v==='submissions'){loadSubs();window.scrollTo(0,0)}
+  else if(v==='providers'){loadProviders();window.scrollTo(0,0)}
   else if(v==='thanks')window.scrollTo(0,0);
   else{const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
 }

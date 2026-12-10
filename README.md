@@ -3,11 +3,13 @@
 Rekun Health Systems marketing site and practice onboarding questionnaire, hosted on **Azure Static Web Apps** (Free plan) with a managed Functions API.
 
 ```
-src/index.html                 the whole site (home, #onboarding form, #submissions staff page)
+src/index.html                 the whole site (home, #onboarding form, #providers page, #submissions staff page)
 src/staticwebapp.config.json   staff-only route, security headers, Node 20 API
 api/                           Azure Functions (Node 20, v4 model)
   POST /api/onboarding         validate → save JSON to Blob storage → optional staff email (Resend)
   GET  /api/submissions        staff role only; returns saved submissions for the staff page
+  GET  /api/practice/{code}    public: practice code -> practice name and its product tiles (20 lookups/min per IP)
+  GET|POST /api/directory      admins: list, add, edit or remove practices in the directory
 scripts/azure-setup.sh         one-time Azure setup, run in Cloud Shell
 .github/workflows/deploy.yml   test + deploy on every push to main
 ```
@@ -18,6 +20,13 @@ scripts/azure-setup.sh         one-time Azure setup, run in Cloud Shell
 3. The record is saved as `onboarding/<yyyy>/<mm>/<ref>.json` in a private container in a U.S. (Central US) storage account. Existing submissions are never overwritten.
 4. If configured, staff get an email with a summary only (practice, state, products, contact). EINs, NPIs and other details stay in storage.
 5. Staff sign in with Microsoft at `/#submissions` to see each build sheet and copy the ready `new-practice.sh` command.
+
+## Providers page (practice directory)
+`https://www.rekunhealth.com/#providers`: staff enter their practice code (e.g. `velox`) and get one tile per Rekun system their practice uses, each opening that system's own sign-in page. The code is remembered in the browser; `?practice=velox#providers` opens a practice's tiles directly (handy as a bookmark or a link from the practice's own website).
+
+- The directory is `directory.json` in the private `staff` container (ETag-checked saves, changes logged under `audit/`). Until it is first saved, a built-in list with Velox's six systems is used.
+- Admins manage it on the staff page (**Practice directory** panel). A tile may only open an https:// address on rekunhealth.com or a practice domain listed in the `DIRECTORY_DOMAINS` app setting (default `veloxmedicalcenter.com`).
+- The lookup returns only the practice name and product links, never other details, and allows 20 tries per minute per address.
 
 ## Staff access
 Anyone can sign in with Microsoft; the API decides what they see:
